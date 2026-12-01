@@ -1,5 +1,24 @@
 # film.json reference
 
+**v2 additions:**
+- top level:
+  - `"version": 2`;
+  - `"director": "director.json"`;
+  - `"playbook"`;
+  - `"aspects": ["16:9", "4:5", "9:16"]`;
+  - `"series": true` (allow repeating a past look);
+  - `"filmable": { "ui": true, "terminal": true, "artifacts": false }`: what the product really has to film, from the dossier. Taste 5 holds the film to it;
+  - `"snap": true` (snap cuts to an external music grid).
+- shot:
+  - `"module": "shots/01_open.mjs"` (bespoke, see `shots.md`) or `"clip": "assets/app.mp4"` (frame-exact footage, with `params.push` and `params.macro`) or `"renderer": "blender", "script": "hero.py"`;
+  - `"shutterSamples": 1–8` (sub-frame motion blur on the final render; 6–8 for whips);
+  - module shots get no v1 paper dissolve or drawing sheet unless `coverIn`, `coverOut` or `sheet` are set.
+- beat:
+  - `"cues": { "slam": "word:never", "cut": "end-0.2" }`: named times shots can read, which the sync gate also checks;
+  - `"sfx": [{ "at": …, "kind": "snap", "gain": 1 }]`.
+- Everything below (time grammar, voice-driven beats, the v1 overlay elements: caption, title, terminal, pin, kit scenes) still works in v2 shots as overlays styled by the director.
+
+
 A film is made of **shots**; each shot is one page (the stage, or a product URL) and holds **beats**. A beat is one idea, usually one spoken line. The resolver turns this into absolute times from the measured voice (`film.resolved.json`). Never write absolute times yourself.
 
 ## Top level (new in 1.1: `motif`, `look.palette`, scene kit, `$from` data binding, `camera`)

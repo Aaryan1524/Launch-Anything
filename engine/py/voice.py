@@ -16,11 +16,19 @@ NUM = {"0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "fiv
 def words(s):
     s = s.lower().replace("’", "'").replace("-", " ")
     s = re.sub(r"(\d),(\d)", r"\1\2", s)
+    s = re.sub(r"\b((?:[a-z]\.){2,})", lambda m: m.group(1).replace(".", ""), s)  # "A.I." / "Q.A." are respellings: compare as "ai" / "qa"
     toks = re.findall(r"[a-z0-9']+", s)
     out = []
     for t in toks:
-        out += NUM.get(t, t).split()
+        out += (NUM.get(t) or (spell(int(t)) if t.isdigit() and len(t) < 7 else t)).split()
     return out
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+def spell(n):
+    if n < 20: return ONES[n]
+    if n < 100: return TENS[n // 10] + (" " + ONES[n % 10] if n % 10 else "")
+    if n < 1000: return ONES[n // 100] + " hundred" + (" " + spell(n % 100) if n % 100 else "")
+    return spell(n // 1000) + " thousand" + (" " + spell(n % 1000) if n % 1000 else "")
 def similarity(a, b):
     # word-level LCS ratio
     m, n = len(a), len(b)

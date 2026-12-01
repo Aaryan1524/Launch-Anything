@@ -1,0 +1,400 @@
+{
+  "meta": {
+    "url": "http://127.0.0.1:58730/sample-slop-page.html",
+    "auditedAt": "2026-11-27T00:58:50.708Z"
+  },
+  "summary": {
+    "passed": false,
+    "criticalErrorCount": 9,
+    "warningCount": 7,
+    "criticalErrors": [
+      "1 console error(s)",
+      "1 failed network request(s)",
+      "1 broken image(s)",
+      "Mobile (390px) horizontal overflow (178px)",
+      "Mobile narrow (320px) horizontal overflow (248px)",
+      "4 WCAG AA contrast failure(s)",
+      "1 unnamed interactive control(s)",
+      "2 tabbed control(s) missing visible focus indicator",
+      "Placeholder/slop copy detected: lorem ipsum, dolor sit amet, acme corp, 99.99% uptime"
+    ],
+    "warnings": [
+      "body declares \"Inter\" which is not loaded in document.fonts",
+      "h1 declares \"Inter\" which is not loaded in document.fonts",
+      "2 mobile tap target(s) below 44x44px",
+      "Weak type hierarchy (h1/body = 1.25, target >= 1.5)",
+      "Detected 1 generic purple/indigo gradient element(s)",
+      "Heavy shadow saturation (100% of cards)",
+      "Studio craft: generic AI font(s) detected (Inter); pass --allow-generic-fonts to suppress when intentional"
+    ]
+  },
+  "performance": {
+    "cls": 0,
+    "layoutShiftCount": 0,
+    "layoutShiftEntries": [],
+    "oversizedImages": []
+  },
+  "semantics": {
+    "hasTitle": true,
+    "title": "Generic AI Slop SaaS",
+    "hasMetaDescription": false,
+    "h1Count": 1,
+    "headingCount": 4,
+    "skippedHeadingLevels": [],
+    "brokenAnchors": [],
+    "deadPlaceholderLinks": []
+  },
+  "runtime": {
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "pageErrors": [],
+    "failedRequests": [
+      {
+        "url": "http://127.0.0.1:58730/does-not-exist.png",
+        "status": 404
+      }
+    ],
+    "offlineBlockedFontUrls": []
+  },
+  "mediaAndFonts": {
+    "brokenImages": [
+      {
+        "src": "/does-not-exist.png",
+        "alt": "Broken dashboard mockup"
+      }
+    ],
+    "emptySvgs": [],
+    "loadedFonts": [],
+    "failedFonts": [],
+    "fontFallbackWarnings": [
+      "body declares \"Inter\" which is not loaded in document.fonts",
+      "h1 declares \"Inter\" which is not loaded in document.fonts"
+    ]
+  },
+  "kinetic": {
+    "canvasChecks": [],
+    "scrollMotionChecks": [],
+    "reducedMotionToggleCheck": {
+      "found": false,
+      "tested": false
+    }
+  },
+  "layout": {
+    "overflow": {
+      "desktop": {
+        "width": 1440,
+        "docOverflowPx": 0,
+        "offenders": []
+      },
+      "tablet": {
+        "width": 768,
+        "docOverflowPx": 0,
+        "offenders": []
+      },
+      "mobile": {
+        "width": 390,
+        "docOverflowPx": 178,
+        "offenders": [
+          {
+            "tag": "article",
+            "id": null,
+            "className": "card",
+            "rightPx": 427,
+            "overflowPx": 37
+          },
+          {
+            "tag": "h2",
+            "id": null,
+            "className": "",
+            "rightPx": 403,
+            "overflowPx": 13
+          },
+          {
+            "tag": "p",
+            "id": null,
+            "className": "muted-slop",
+            "rightPx": 403,
+            "overflowPx": 13
+          },
+          {
+            "tag": "div",
+            "id": null,
+            "className": "overflow-box",
+            "rightPx": 568,
+            "overflowPx": 178
+          }
+        ]
+      },
+      "mobileNarrow": {
+        "width": 320,
+        "docOverflowPx": 248,
+        "offenders": [
+          {
+            "tag": "article",
+            "id": null,
+            "className": "card",
+            "rightPx": 427,
+            "overflowPx": 107
+          },
+          {
+            "tag": "h2",
+            "id": null,
+            "className": "",
+            "rightPx": 403,
+            "overflowPx": 83
+          },
+          {
+            "tag": "p",
+            "id": null,
+            "className": "muted-slop",
+            "rightPx": 403,
+            "overflowPx": 83
+          },
+          {
+            "tag": "div",
+            "id": null,
+            "className": "overflow-box",
+            "rightPx": 568,
+            "overflowPx": 248
+          }
+        ]
+      }
+    },
+    "clippedText": [],
+    "lowOpacitySections": [],
+    "mobileOverlayCollisions": [],
+    "chromeSignature": {
+      "header": {
+        "present": true,
+        "navLinks": [],
+        "height": 232
+      },
+      "footer": {
+        "present": false,
+        "links": [],
+        "textSample": ""
+      }
+    }
+  },
+  "accessibility": {
+    "contrastFailures": [
+      {
+        "tag": "button",
+        "text": "Get Started",
+        "ratio": 4.47,
+        "required": 4.5,
+        "fg": "rgb(99, 102, 241)",
+        "resolvedBg": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "p",
+        "text": "Faint unreadable text on white.",
+        "ratio": 2.05,
+        "required": 4.5,
+        "fg": "rgb(181, 181, 181)",
+        "resolvedBg": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "p",
+        "text": "Another identical card.",
+        "ratio": 2.05,
+        "required": 4.5,
+        "fg": "rgb(181, 181, 181)",
+        "resolvedBg": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "p",
+        "text": "Third stock card.",
+        "ratio": 2.05,
+        "required": 4.5,
+        "fg": "rgb(181, 181, 181)",
+        "resolvedBg": "rgb(255, 255, 255)"
+      }
+    ],
+    "contrastSkippedOverMediaCount": 2,
+    "alternateThemeContrast": {
+      "found": false,
+      "toggled": false,
+      "contrastFailuresCount": 0,
+      "sampleFailures": []
+    },
+    "interactiveOverlayChecks": [],
+    "unnamedControls": [
+      {
+        "tag": "button",
+        "className": ""
+      }
+    ],
+    "focusChecks": [
+      {
+        "tag": "button",
+        "label": "Get Started",
+        "visibleIndicator": false
+      },
+      {
+        "tag": "button",
+        "label": "",
+        "visibleIndicator": false
+      }
+    ],
+    "tabChecks": [],
+    "smallTapTargets": [
+      {
+        "tag": "button",
+        "label": "Get Started",
+        "width": 96,
+        "height": 31
+      },
+      {
+        "tag": "button",
+        "label": "",
+        "width": 32,
+        "height": 25
+      }
+    ]
+  },
+  "antiSlop": {
+    "h1ToBodyRatio": 1.25,
+    "purpleIndigoGradientCount": 1,
+    "placeholderCopyMatches": [
+      "lorem ipsum",
+      "dolor sit amet",
+      "acme corp",
+      "99.99% uptime"
+    ],
+    "heavyShadowCardRatio": 1
+  },
+  "studioCraft": {
+    "radiusContract": {
+      "cards": {
+        "count": 3,
+        "uniqueValues": [
+          "24px"
+        ],
+        "tiers": [
+          "large"
+        ],
+        "samples": [
+          {
+            "tag": "article",
+            "className": "card",
+            "radiusPx": 24,
+            "normalized": "24px",
+            "tier": "large"
+          },
+          {
+            "tag": "article",
+            "className": "card",
+            "radiusPx": 24,
+            "normalized": "24px",
+            "tier": "large"
+          },
+          {
+            "tag": "article",
+            "className": "card",
+            "radiusPx": 24,
+            "normalized": "24px",
+            "tier": "large"
+          }
+        ]
+      },
+      "controls": {
+        "count": 2,
+        "uniqueValues": [
+          "pill",
+          "0px"
+        ],
+        "tiers": [
+          "pill",
+          "sharp"
+        ],
+        "samples": [
+          {
+            "tag": "button",
+            "label": "Get Started",
+            "radiusPx": 999,
+            "normalized": "pill",
+            "tier": "pill"
+          },
+          {
+            "tag": "button",
+            "label": null,
+            "radiusPx": 0,
+            "normalized": "0px",
+            "tier": "sharp"
+          }
+        ]
+      },
+      "cardDistinctCount": 1,
+      "controlTierCount": 2,
+      "radiusDriftDetected": false
+    },
+    "sectionRhythm": {
+      "sectionCount": 2,
+      "sequence": [
+        {
+          "index": 1,
+          "tag": "section",
+          "id": null,
+          "layout": "asymmetric-or-split",
+          "heading": "Fast"
+        },
+        {
+          "index": 2,
+          "tag": "div",
+          "id": null,
+          "layout": "left-aligned",
+          "heading": null
+        }
+      ],
+      "maxConsecutiveCentered": 0,
+      "monotonyDetected": false
+    },
+    "stretchedVoidCards": [],
+    "navClutter": {
+      "headerPresent": true,
+      "navLinkCount": 2,
+      "hasThemeOrMotionInHeader": false,
+      "themeToggleInHeader": false,
+      "motionToggleInHeader": false,
+      "cluttered": false,
+      "navItems": [
+        "Get Started",
+        ""
+      ]
+    },
+    "wrappedMonoBars": [],
+    "defaultFontFlags": [
+      "Inter"
+    ],
+    "copyEconomy": {
+      "h1WordCount": 5,
+      "medianCardWordCount": 4,
+      "wordyCards": [],
+      "copyDensityTier": "minimal"
+    },
+    "allowGenericFonts": false,
+    "warnings": [
+      "Studio craft: generic AI font(s) detected (Inter); pass --allow-generic-fonts to suppress when intentional"
+    ]
+  },
+  "screenshots": {
+    "desktop": "desktop.png",
+    "desktopFull": "desktop-full.png",
+    "mobile": "mobile.png",
+    "focusCheck": "focus-check.png",
+    "scrollSnapshots": [],
+    "sections": [
+      "sections/01-header.png",
+      "sections/02-section.png",
+      "sections/03-div.png"
+    ],
+    "desktopTiles": [
+      "critic-desktop-1.png"
+    ],
+    "mobileTiles": [
+      "critic-mobile-1.png"
+    ]
+  }
+}

@@ -1,0 +1,141 @@
+{
+ "id": "unslop-real",
+ "version": 2,
+ "format": "x",
+ "director": "director.json",
+ "playbook": "feature-drop",
+ "aspects": [
+  "16:9",
+  "9:16"
+ ],
+ "filmable": {
+  "ui": true,
+  "terminal": true,
+  "artifacts": true
+ },
+ "brand": {
+  "wordmark": "Unslop"
+ },
+ "shots": [
+  {
+   "id": "audit",
+   "module": "@builtin/terminal.mjs",
+   "params": {
+    "rec": "assets/audit.term.json",
+    "title": "UnslopAI",
+    "anchor": "\"passed\"",
+    "highlight": "critical|passed"
+   },
+   "beats": [
+    {
+     "id": "r1",
+     "music": "build",
+     "say": "This is Unslop's audit, running on a slop landing page.",
+     "pad": 0.9
+    }
+   ]
+  },
+  {
+   "id": "pins",
+   "module": "@builtin/page-pins.mjs",
+   "params": {
+    "source": "assets/slop.png",
+    "zoom": 2.4,
+    "pins": [
+     {
+      "mark": "copy",
+      "at": "word:placeholder"
+     },
+     {
+      "mark": "button",
+      "at": "word:button"
+     },
+     {
+      "mark": "image",
+      "at": "word:broken"
+     },
+     {
+      "mark": "faint",
+      "at": "word:text"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "id": "r2",
+     "music": "main",
+     "say": "It finds what's really wrong. Placeholder copy. A button with no name. A broken image. Text nobody can read.",
+     "pad": 1.0,
+     "sfx": [
+      {
+       "at": "word:placeholder",
+       "kind": "tick"
+      },
+      {
+       "at": "word:button",
+       "kind": "tick"
+      },
+      {
+       "at": "word:broken",
+       "kind": "tick"
+      },
+      {
+       "at": "word:text",
+       "kind": "tick"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fixed",
+   "module": "@builtin/before-after.mjs",
+   "params": {
+    "before": {
+     "src": "assets/slop.png",
+     "label": "Slop fixture"
+    },
+    "after": {
+     "src": "assets/clean.png",
+     "label": "Clean reference"
+    },
+    "at": "word:zero",
+    "stats": [
+     {
+      "label": "critical failures",
+      "before": "audit.slop_critical",
+      "after": "audit.clean_critical"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "id": "r3",
+     "music": "main",
+     "accent": true,
+     "say": "Nine critical failures. On the clean reference, zero.",
+     "pad": 1.0,
+     "sfx": [
+      {
+       "at": "word:zero",
+       "kind": "snap"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "module": "shots/04_end.mjs",
+   "beats": [
+    {
+     "id": "r4",
+     "music": "outro",
+     "say": "Unslop. Add it in one line.",
+     "pad": 0.9
+    }
+   ]
+  }
+ ],
+ "series": true
+}

@@ -1,0 +1,13 @@
+{
+  "medium": "glass-studio",
+  "thesis": "Unslop measures the real page in a real browser, and the numbers move.",
+  "type": { "display": { "family": "Geist", "weight": 650, "track": "-0.045em" }, "text": { "family": "Geist" }, "mono": { "family": "Geist Mono" } },
+  "color": { "family": "signal-black", "bg": "#08090b", "ink": "#f3f4f1", "ink2": "#9aa0a8", "accent": "#d4ff3a", "data": ["#d4ff3a", "#5b8cff", "#1c2027"] },
+  "grid": { "columns": 8, "margin": 0.06, "negativeSpace": "medium" },
+  "motion": { "eases": { "enter": "power4.out", "move": "expo.inOut" }, "tempo": "punchy", "maxSimultaneous": 3 },
+  "camera": { "grammar": ["slow-push", "orbit"], "maxPush": 0.25 },
+  "texture": { "background": "lit black stage", "lighting": "studio key + rim" },
+  "optics": { "grain": 0.04, "halation": 0.25, "vignette": 0.22, "grade": { "contrast": 1.05 } },
+  "sound": { "engine": "procedural", "bpm": 104, "key": "A", "mood": "bright", "pulse": true },
+  "never": ["serif type", "paper or print texture", "hand-drawn lines", "a number that isn't in data.json"]
+}

@@ -1,0 +1,8 @@
+{ "id": "unslop-riso", "version": 2, "format": "x", "director": "director.json", "playbook": "feature-drop", "aspects": ["16:9", "4:5"],
+  "brand": { "wordmark": "Unslop" },
+  "shots": [
+    { "id": "open", "module": "shots/01_same.mjs", "beats": [ { "id": "b1", "music": "intro", "say": "Generated websites all share one look.", "cues": { "strike": "word:look" }, "sfx": [ { "at": "word:look", "kind": "tick", "gain": 0.8 } ] } ] },
+    { "id": "phases", "module": "shots/02_phases.mjs", "beats": [ { "id": "b2", "music": "build", "say": "Four phases. Recon, contract, build, Q.A.", "sfx": [ { "at": "word:recon", "kind": "tick" }, { "at": "word:contract", "kind": "tick" }, { "at": "word:build", "kind": "tick" } ] } ] },
+    { "id": "ledger", "module": "shots/03_ledger.mjs", "beats": [ { "id": "b3", "music": "main", "accent": true, "say": "Nine critical failures. After Unslop, zero.", "cues": { "zero": "word:zero" }, "sfx": [ { "at": "word:zero", "kind": "snap", "gain": 0.9 } ] } ] },
+    { "id": "end", "module": "shots/04_end.mjs", "beats": [ { "id": "b4", "music": "outro", "say": "Unslop. Taste you can check.", "pad": 0.9 } ] }
+  ] }

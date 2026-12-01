@@ -1,0 +1,80 @@
+{
+  "films": [
+    {
+      "id": "visualize-launch",
+      "repo": "/Users/aaryan/Documents/Projects/Visualize",
+      "date": "2026-11-25",
+      "playbook": "product-launch",
+      "visual_medium": "editorial-print",
+      "font_pair": "Playfair Display SC + Times New Roman",
+      "palette_family": "paper",
+      "opening_hook": "AI gave us infinite answers. Not understanding.",
+      "contact_sheet": "../history/visualize-launch.png",
+      "hashes": [
+        "41c0c0f0c0c0c041",
+        "0300809c988c0803",
+        "3270f8f4d0c0f0b0",
+        "34f0d0d4d8d0f0f0",
+        "2470f0f4d0c0f0b0",
+        "010074c460407001"
+      ]
+    },
+    {
+      "id": "eoai-guard",
+      "repo": "/Users/aaryan/Documents/Projects/EOAI-film",
+      "date": "2026-11-26",
+      "playbook": "deep-explainer",
+      "visual_medium": "editorial-print",
+      "font_pair": "Playfair Display SC + Times New Roman",
+      "palette_family": "paper",
+      "opening_hook": "Does GUARD actually make an agent better?",
+      "contact_sheet": "../history/eoai-guard.png",
+      "hashes": [
+        "010000e400000001",
+        "01000000002a0a01",
+        "01809480062a2a39",
+        "0100002230303021",
+        "0100023060002021",
+        "0100005220006821"
+      ]
+    },
+    {
+      "id": "unslop-launch",
+      "repo": "/Users/aaryan/Documents/Projects/UnslopAI",
+      "date": "2026-11-26",
+      "playbook": "product-launch",
+      "visual_medium": "editorial-print",
+      "font_pair": "Playfair Display SC + Times New Roman",
+      "palette_family": "paper",
+      "opening_hook": "Your AI builds every site the same.",
+      "contact_sheet": "../history/unslop-launch.png",
+      "hashes": [
+        "0100003000000000",
+        "0c1a0050c0883030",
+        "8100e2e0e2003030",
+        "ccc0c3c92a550200",
+        "0100020640003031",
+        "0100006060000000"
+      ]
+    },
+    {
+      "id": "unslop-open-release",
+      "repo": "/Users/aaryan/Documents/Projects/UnslopAI",
+      "date": "2026-11-29",
+      "playbook": "oss-release",
+      "visual_medium": "browser-cut",
+      "font_pair": "Manrope + Instrument Sans",
+      "palette_family": "signal-cobalt",
+      "opening_hook": "Meet Unslop. A practical way to make better websites with AI.",
+      "contact_sheet": "/Users/aaryan/.claude/skills/launch-film/history/unslop-open-release.png",
+      "hashes": [
+        "0091898988911900",
+        "0088c0ca0c083800",
+        "8486e2a2a2b63220",
+        "800a065252460600",
+        "0020c0c003430000",
+        "00060c0606000000"
+      ]
+    }
+  ]
+}

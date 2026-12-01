@@ -1,0 +1,67 @@
+{
+ "width": 1440,
+ "height": 900,
+ "url": "file:///Users/aaryan/Documents/Projects/UnslopAI/fixtures/sample-slop-page.html",
+ "marks": [
+  {
+   "sel": "text=Lorem ipsum dolor sit amet",
+   "id": "copy",
+   "label": "Placeholder copy: lorem ipsum, Acme Corp, 99.99% uptime",
+   "source": "data/audit-slop.json#antiSlop.placeholderCopyMatches",
+   "track": [
+    {
+     "t": 0,
+     "x": 471.890625,
+     "y": 103,
+     "w": 192.96875,
+     "h": 17
+    }
+   ]
+  },
+  {
+   "sel": "button[aria-label='']",
+   "id": "button",
+   "label": "A button with no accessible name",
+   "source": "data/audit-slop.json#accessibility.unnamedControls[0]",
+   "track": [
+    {
+     "t": 0,
+     "x": 648.46875,
+     "y": 138,
+     "w": 32,
+     "h": 25
+    }
+   ]
+  },
+  {
+   "sel": "img[src='/does-not-exist.png']",
+   "id": "image",
+   "label": "Broken image: /does-not-exist.png returns 404",
+   "source": "data/audit-slop.json#mediaAndFonts.brokenImages[0]",
+   "track": [
+    {
+     "t": 0,
+     "x": 684.921875,
+     "y": 143,
+     "w": 207.234375,
+     "h": 18
+    }
+   ]
+  },
+  {
+   "sel": "text=Faint unreadable text on white.",
+   "id": "faint",
+   "label": "Contrast 2.05 : 1 where WCAG AA needs 4.5 : 1",
+   "source": "data/audit-slop.json#accessibility.contrastFailures[1]",
+   "track": [
+    {
+     "t": 0,
+     "x": 56,
+     "y": 355.8125,
+     "w": 218.8125,
+     "h": 17
+    }
+   ]
+  }
+ ]
+}

@@ -37,6 +37,7 @@
   };
   const C = { ...PALETTES[look.palette || (look.theme === "dark" ? "ink" : "paper")] || PALETTES.paper };
   if (look.accent && look.palette !== "blueprint") C.accent = look.accent;
+  Object.assign(C, look.colors || {}); // v2: director.json colour tokens override the palette
   C.data1 = C.accent; C.muted = C.ink3;
   const DARK = C.dark;
   const role = (r) => C[r] || (console.error(`[lf] unknown colour role "${r}" — use accent, data1, data2, data3, good, bad, ink, muted`), C.ink);
@@ -53,7 +54,7 @@
   @font-face { font-family: "LF Mono"; font-weight: 500; src: url(${F.mono}) format("woff2"); }
   @font-face { font-family: "LF Wordmark"; src: url(${F.wordmark}) format("woff2"); }
   @font-face { font-family: "LF Times"; src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Tinos"), local("Liberation Serif"); }
-  *, *::before, *::after { transition: none !important; animation: none !important; caret-color: transparent !important; }
+  ${look.cssMotion === "sync" ? "* { caret-color: transparent !important; }" : "*, *::before, *::after { transition: none !important; animation: none !important; caret-color: transparent !important; }"}
   ${(shot.hide || []).map((s) => `${s} { display: none !important; }`).join("\n")}
   ${shot.flattenBg || shot.source === "stage" ? `html, body { background: ${C.paper} !important; background-image: none !important; }` : ""}
   #LF { --lf-display: ${P.display}; position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; color: ${C.ink}; overflow: hidden;

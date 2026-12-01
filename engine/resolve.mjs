@@ -14,7 +14,15 @@ export function estimateDur(text) {
   return r3(words / WPS + pauses * 0.12 + 0.15);
 }
 
-function norm(w) { return String(w).toLowerCase().replace(/[^a-z0-9]+/g, ""); }
+// numbers as spoken: Whisper writes "19" where the script says "nineteen"; compare both as words
+const ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
+const TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split(" ");
+export function spellNumber(n) {
+  n = Math.floor(n); if (n < 20) return ONES[n]; if (n < 100) return TENS[Math.floor(n / 10)] + (n % 10 ? " " + ONES[n % 10] : "");
+  if (n < 1000) return ONES[Math.floor(n / 100)] + " hundred" + (n % 100 ? " " + spellNumber(n % 100) : "");
+  if (n < 1e6) return spellNumber(Math.floor(n / 1000)) + " thousand" + (n % 1000 ? " " + spellNumber(n % 1000) : ""); return String(n);
+}
+export function norm(w) { const s = String(w).toLowerCase().replace(/(\d),(\d)/g, "$1$2").replace(/[^a-z0-9]+/g, ""); return /^\d+$/.test(s) ? spellNumber(Number(s)).replace(/ /g, "") : s; }
 
 // Time grammar (seconds, relative to the beat):  12 | 0.4
 //   "vo.start" | "vo.end" | "word:compressor" (start of that spoken word) | "end" (beat end), each optionally ±n:
@@ -36,7 +44,7 @@ function parseAt(expr, ctx, allowEnd) {
     // first occurrence by default; "word:great#2" for the second. Never consumed, so a pin and an action can share a word.
     { let c = 0; for (let i = 0; i < words.length; i++) if (norm(words[i][0]) === want && ++c === (nth || 1)) { hit = i; break; } }
     if (hit == null) {
-      if (!words.length) base = ctx.voStart + ctx.estimateWord(want); // no measured words yet: estimate by position
+      if (!words.length) base = (ctx.voStart ?? ctx.beatStart + 0.15) + (ctx.estimateWord ? ctx.estimateWord(want) : 0); // no measured words yet: estimate by position
       else throw new Error(`beat "${ctx.id}": word "${m[2]}" is not in the spoken line. Heard: ${words.map((w) => w[0]).join(" ")}`);
     } else base = ctx.voStart + words[hit][1];
   } else {
@@ -114,7 +122,7 @@ const ELEMENT_DEFAULTS = {
   stream: {},
 };
 
-export function resolveFilm(filmIn, voiceData = null, baseDir = filmIn.__dir || ".") {
+export function resolveFilm(filmIn, voiceData = null, baseDir = filmIn.__dir || ".", grid = null) {
   const provenance = [];
   const film = bindData(filmIn, baseDir, provenance, "film");
   const fmt = preset(film.format || "x");
@@ -125,12 +133,16 @@ export function resolveFilm(filmIn, voiceData = null, baseDir = filmIn.__dir || 
     look: { preset: "editorial", theme: "light", grid: true, ...(film.look || {}) }, // accent comes from the palette unless the brand sets one
     brand: film.brand || {}, music: film.music === false ? false : { mood: "calm", key: "D", bpm: 92, ...(film.music || {}) },
     voice: [], shots: [], beats: [], provenance, motif: film.motif || null,
+    version: film.version ?? ((film.shots || []).some((x) => x.module || x.renderer) ? 2 : 1), playbook: film.playbook || null, director: film.director || null,
+    aspects: film.aspects || null, sfx: [], cues: {},
   };
   let t = 0;
   for (const [si, shot] of (film.shots || []).entries()) {
     const s = { id: shot.id || `shot${si + 1}`, source: shot.source || "stage", preload: shot.preload || null, setup: shot.setup || null,
-      hide: shot.hide || [], sheet: shot.sheet ?? (shot.source === "stage" || !shot.source), cornerMark: shot.cornerMark ?? null,
-      coverIn: shot.coverIn ?? (si > 0), coverOut: shot.coverOut ?? (si < film.shots.length - 1), t0: r3(t), elements: [], actions: [], beats: [],
+      hide: shot.hide || [], sheet: shot.sheet ?? (!(shot.module || shot.clip) && (shot.source === "stage" || !shot.source)), cornerMark: shot.cornerMark ?? null,
+      // v2 module shots own their transitions: no v1 paper dissolve or drawing sheet unless asked for
+      coverIn: shot.coverIn ?? (si > 0 && !(shot.module || shot.clip)), coverOut: shot.coverOut ?? (si < film.shots.length - 1 && !(shot.module || shot.clip)), t0: r3(t), elements: [], actions: [], beats: [],
+      module: shot.module || (shot.clip || shot.renderer === "blender" ? "@builtin/video-shot.mjs" : null), clip: shot.clip || (shot.renderer === "blender" ? `assets/blender-${shot.id || `shot${si + 1}`}.mp4` : null), params: shot.params || null, renderer: shot.renderer || null, script: shot.script || null, shutterSamples: Math.max(1, Math.min(8, shot.shutterSamples ?? 1)),
       wait: shot.wait || null, boot: shot.boot ?? null, preroll: shot.preroll ?? null, flattenBg: !!shot.flattenBg, covers: [], sheetWindows: [], cameras: [],
       fadeToBlack: shot.fadeToBlack ?? (si === film.shots.length - 1) };
     let bt = t + (shot.lead ?? (si === 0 ? 0.3 : 0.45));
@@ -148,6 +160,11 @@ export function resolveFilm(filmIn, voiceData = null, baseDir = filmIn.__dir || 
         const sayWords = say.split(/\s+/).map(norm);
         ctx.estimateWord = (w) => { const i = sayWords.indexOf(w); return i < 0 ? 0 : (i / Math.max(1, sayWords.length)) * dur; };
         out.voice.push({ id, text: say, at: r3(ctx.voStart), dur: r3(dur), file: vd?.file || null });
+      } else if (beat.say) {
+        // voice off (boards, silent cuts): word cues still resolve, at the word's estimated place in the unspoken line.
+        // voStart stays unset so v1 caption defaults and beat lengths are unchanged.
+        const sayWords = beat.say.split(/\s+/).map(norm), dur = estimateDur(beat.say);
+        ctx.estimateWord = (w) => { const i = sayWords.indexOf(w); return i < 0 ? 0 : (i / Math.max(1, sayWords.length)) * dur; };
       }
       // shorthands
       const els = [...(beat.elements || [])];
@@ -195,6 +212,9 @@ export function resolveFilm(filmIn, voiceData = null, baseDir = filmIn.__dir || 
         s.elements.push(el);
       }
       for (const a of acts) s.actions.push({ ...a, t: r3(a.t), beat: id });
+      // v2: sound-effect cues and named cue times (kinetic slams, cuts) — same time grammar as everything else
+      for (const c of beat.sfx || []) out.sfx.push({ t: r3(parseAt(c.at ?? 0, ctx, true)), kind: c.kind || "click", gain: c.gain ?? 1, beat: id });
+      if (beat.cues) { out.cues[id] = {}; for (const [name, ex] of Object.entries(beat.cues)) out.cues[id][name] = r3(parseAt(ex, ctx, true)); }
       // beat-level paper covers (e.g. an end card over a ghosted page) and drawing-sheet windows
       if (beat.cover) { const c = typeof beat.cover === "object" ? beat.cover : {}; s.covers.push({ level: c.level ?? 1, fade: c.fade, from: r3(parseAt(c.from ?? 0, ctx, true)), to: c.to == null ? null : r3(parseAt(c.to, ctx, true)) }); }
       if (beat.camera?.push) { s.cameras.push({ t0: r3(bt), t1: r3(ctx.beatEnd), push: Math.min(0.04, Math.max(0, beat.camera.push)) }); if (beat.camera.origin) s.cameraOrigin = beat.camera.origin; }
@@ -202,6 +222,8 @@ export function resolveFilm(filmIn, voiceData = null, baseDir = filmIn.__dir || 
       const b = { id, shot: s.id, t0: r3(bt), t1: r3(ctx.beatEnd), music: beat.music || null, accent: !!beat.accent, say: say || null };
       s.beats.push(b); out.beats.push(b);
       bt = ctx.beatEnd;
+      // v2: with an external music grid, cuts move LATER (never earlier: speech is never clipped) onto a beat within 120 ms
+      if (film.snap && grid && String(grid.source).startsWith("measured")) { const nb = (grid.beats || []).find((x) => x >= bt - 1e-6); if (nb != null && nb - bt <= 0.12) { b.t1 = r3(nb); bt = nb; } }
     }
     s.t1 = r3(bt + (shot.tail ?? 0.35));
     t = s.t1;
@@ -228,7 +250,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const vpath = join(dir, "voice", "voice.json");
   const voice = existsSync(vpath) ? JSON.parse(readFileSync(vpath, "utf8")) : null;
   film.__dir = dir;
-  const res = resolveFilm(film, voice, dir);
+  const gp = join(dir, "audio", "beats.json");
+  const res = resolveFilm(film, voice, dir, existsSync(gp) ? JSON.parse(readFileSync(gp, "utf8")) : null);
   writeFileSync(join(dir, "film.resolved.json"), JSON.stringify(res, null, 1));
   console.log(`resolved ${res.id}: ${res.meta.total}s, ${res.shots.length} shots, ${res.beats.length} beats${res.meta.estimated ? " (voice durations ESTIMATED — run `lf voice` for real timing)" : ""}`);
 }

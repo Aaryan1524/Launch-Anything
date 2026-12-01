@@ -1,0 +1,7 @@
+{ "name": "slop", "url": "file:///Users/aaryan/Documents/Projects/UnslopAI/fixtures/sample-slop-page.html", "width": 1440, "height": 900, "still": true,
+  "marks": [
+    { "id": "copy",   "sel": "text=Lorem ipsum dolor sit amet", "label": "Placeholder copy: lorem ipsum, Acme Corp, 99.99% uptime", "source": "data/audit-slop.json#antiSlop.placeholderCopyMatches" },
+    { "id": "button", "sel": "button[aria-label='']", "label": "A button with no accessible name", "source": "data/audit-slop.json#accessibility.unnamedControls[0]" },
+    { "id": "image",  "sel": "img[src='/does-not-exist.png']", "label": "Broken image: /does-not-exist.png returns 404", "source": "data/audit-slop.json#mediaAndFonts.brokenImages[0]" },
+    { "id": "faint",  "sel": "text=Faint unreadable text on white.", "label": "Contrast 2.05 : 1 where WCAG AA needs 4.5 : 1", "source": "data/audit-slop.json#accessibility.contrastFailures[1]" }
+  ] }

@@ -10,6 +10,13 @@ d = sys.argv[1]
 F = json.load(open(os.path.join(d, "film.resolved.json")))
 END = F["meta"]["total"]; SR = 48000; N = int(END * SR)
 MUS = F.get("music") or False
+# v2: director.sound + the planned/measured beat grid (audio/beats.json) + optional external music bed
+DIR = {}
+if F.get("director") and os.path.exists(os.path.join(d, F["director"])): DIR = json.load(open(os.path.join(d, F["director"])))
+SOUND = DIR.get("sound", {})
+if MUS and SOUND: MUS = {**MUS, **{k: SOUND[k] for k in ("bpm", "key", "mood") if k in SOUND}}
+GRID = json.load(open(os.path.join(d, "audio", "beats.json"))) if os.path.exists(os.path.join(d, "audio", "beats.json")) else None
+EXT = SOUND.get("file") if SOUND.get("engine") == "file" else (os.path.join(d, "audio", "music-ext.wav") if SOUND.get("engine") == "ace-step" else None)
 rng = np.random.default_rng(7)
 tt = np.arange(N) / SR
 def hz(m): return 440.0 * 2 ** ((m - 69) / 12)
@@ -86,24 +93,38 @@ if MUS and beats:
     for a, b, c in segs:
         for k, m in enumerate(c): place(pad, a, pad_voice(hz(m + 12 if k == 0 else m), b - a + 0.4), pan=(-0.45, -0.2, 0.0, 0.2, 0.45)[k], gain=0.9 if k else 0.55)
     if mood != "minimal":
-        pattern = [0, 2, 1, 3, 2, 4, 3, 1]; k = 0; t0 = 0.0
-        while t0 < END - 1.0:
+        pattern = [0, 2, 1, 3, 2, 4, 3, 1]; k = 0
+        if GRID and GRID.get("source") == "planned": BPM = GRID["bpm"]; beat_s = 60 / BPM
+        # eighth-note slots: from the planned grid (which may be a tempo map that bends at cuts), else a steady tempo
+        if GRID and GRID.get("source") == "planned" and GRID.get("beats"):
+            bs = GRID["beats"]; slots = []
+            for i, a in enumerate(bs):
+                nx = bs[i + 1] if i + 1 < len(bs) else a + beat_s
+                slots += [(a, True), ((a + nx) / 2, False)]
+        else:
+            slots = [(i * beat_s / 2, i % 2 == 0) for i in range(int(END / (beat_s / 2)) + 1)]
+        first_build = next((b["t0"] for i, b in enumerate(beats) if tags[i] == "build"), 0)
+        for t0, on_beat in slots:
+            if t0 < 0 or t0 >= END - 1.0: continue
             tg = tag_at(t0)
-            if tg in ("build", "main"):
-                c = chord_at(t0); tones = [m + 12 for m in c[1:]] + [c[1] + 24]
-                vel = (0.45 + 0.15 * rng.random()) * (1.0 if k % 4 == 0 else 0.72)
-                place(keys, t0 + rng.normal(0, 0.006), felt(hz(tones[pattern[k % 8] % len(tones)]), vel), pan=0.25 * np.sin(k * 1.3), gain=0.55)
-                k += 1
-                first_build = next((b["t0"] for i, b in enumerate(beats) if tags[i] == "build"), 0)
-                t0 += beat_s / 2 if (tg == "main" or t0 > first_build + 4) else beat_s
-            else:
-                t0 += beat_s / 2
+            if tg not in ("build", "main"): continue
+            if not on_beat and not (tg == "main" or t0 > first_build + 4): continue  # quarters early in a build, eighths after
+            c = chord_at(t0); tones = [m + 12 for m in c[1:]] + [c[1] + 24]
+            vel = (0.45 + 0.15 * rng.random()) * (1.0 if k % 4 == 0 else 0.72)
+            place(keys, t0 + rng.normal(0, 0.006), felt(hz(tones[pattern[k % 8] % len(tones)]), vel), pan=0.25 * np.sin(k * 1.3), gain=0.55)
+            k += 1
     for i, b in enumerate(beats):
         if b.get("accent") or (i == len(beats) - 1):
             notes = [62, 69, 74, 78] if i == len(beats) - 1 else [74, 78, 81]
             for j, m in enumerate(notes): place(keys, b["t0"] + 0.05 + j * 0.045, felt(hz(m + KEY), 0.8, 5.0), pan=(j - len(notes) / 2) * 0.18, gain=0.5)
     for a, b, c in segs:
         if tag_at(a + 0.01) == "main": place(low, a, bass(hz(c[0] - 12 if c[0] >= 47 else c[0]), b - a), gain=0.5)
+    # a soft sub pulse on downbeats in main sections: the cut and the bar line land together
+    if GRID and SOUND.get("pulse", True):
+        n = int(0.42 * SR); tt_ = np.arange(n) / SR
+        kick = np.sin(2 * np.pi * (48 + 70 * np.exp(-tt_ * 22)) * tt_) * np.exp(-tt_ * 9)
+        for db in GRID.get("downbeats", []):
+            if tag_at(db) == "main": place(low, db, kick, gain=0.55)
     for s in F["shots"]:
         for a in s["actions"]:
             if a.get("tick") or (a.get("do") in ("click", "drag") and a.get("tick") is not False):
@@ -127,6 +148,38 @@ if MUS and beats:
     music = music - 0.3 * sosfilt(butter(2, [220, 480], "band", fs=SR, output="sos"), music, axis=0)
     music = hp(music, 32) * (ramp(-0.2, 0.7) * (1 - ramp(END - 1.2, END - 0.05)))[:, None]
 
+if EXT and os.path.exists(EXT if os.path.isabs(EXT) else os.path.join(d, EXT)):
+    import subprocess, tempfile
+    src = EXT if os.path.isabs(EXT) else os.path.join(d, EXT); tmp = tempfile.mktemp(suffix=".wav")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-ar", str(SR), "-ac", "2", "-f", "wav", "-acodec", "pcm_f32le", tmp], check=True)
+    sr_, ext = wavfile.read(tmp); ext = ext.astype(np.float64)
+    if ext.shape[0] < N: ext = np.vstack([ext, np.zeros((N - ext.shape[0], 2))])
+    music = ext[:N] * (ramp(-0.2, 0.7) * (1 - ramp(END - 1.6, END - 0.05)))[:, None]
+    print("score: external music bed", src)
+
+# ---- SFX / foley stem from film.json sfx cues (procedural, licence-free) ----
+def sfx_sig(kind):
+    n = lambda s_: int(s_ * SR)
+    if kind == "click": return tick(1900, 0.06) * 0.8
+    if kind == "tick": return tick(1150, 0.1)
+    if kind == "key":
+        L = n(0.05); t_ = np.arange(L) / SR; return hp(rng.standard_normal(L) * np.exp(-t_ / 0.006), 1800) * 0.5 + np.sin(2 * np.pi * 2400 * t_) * np.exp(-t_ / 0.004) * 0.2
+    if kind == "snap":
+        L = n(0.12); t_ = np.arange(L) / SR; return hp(rng.standard_normal(L) * np.exp(-t_ / 0.012), 2500) * 0.7 + np.sin(2 * np.pi * 3200 * t_) * np.exp(-t_ / 0.01) * 0.25
+    if kind == "sub":
+        L = n(0.6); t_ = np.arange(L) / SR; return np.sin(2 * np.pi * (42 + 50 * np.exp(-t_ * 14)) * t_) * np.exp(-t_ * 5.5)
+    if kind == "whoosh":  # soft, filtered and short: a breath of air, never a cartoon swoosh
+        L = n(0.45); t_ = np.arange(L) / SR; env = np.sin(np.pi * np.clip(t_ / 0.45, 0, 1)) ** 2
+        return lp(hp(rng.standard_normal(L), 400), 3200) * env * 0.35
+    if kind == "pop":
+        L = n(0.09); t_ = np.arange(L) / SR; return np.sin(2 * np.pi * (900 - 300 * t_ / 0.09) * t_) * np.exp(-t_ / 0.02)
+    if kind == "chime": return felt(hz(86), 0.7, 2.0) * 0.6
+    return tick(1500, 0.08)
+sfx = np.zeros((N, 2))
+for c in F.get("sfx", []):
+    place(sfx, c["t"], sfx_sig(c.get("kind", "click")), pan=0.0, gain=0.5 * float(c.get("gain", 1)))
+if np.abs(sfx).max() > 0: sfx = sfx + 0.12 * conv(sfx, reverb_ir(0.6, seed=9))
+
 voice = np.zeros((N, 2)); active = np.zeros(N)
 vpath = os.path.join(d, "voice", "voice.json")
 V = json.load(open(vpath))["lines"] if os.path.exists(vpath) else {}
@@ -146,14 +199,16 @@ if active.any():
     for i in range(N):
         a = active[i]; e = a + (e - a) * (att if a > e else rel); env[i] = e
     music *= (1 - 0.5 * env)[:, None]
+    sfx *= (1 - 0.3 * env)[:, None]
 def rms(x, m=None):
     x = x if m is None else x[m > 0]
     return np.sqrt((x ** 2).mean() + 1e-12) if len(x) else 0.0
 if active.any(): voice *= 0.16 / rms(voice, active)
 if np.abs(music).max() > 0: music *= (0.06 if active.any() else 0.12) / max(rms(music), 1e-9)
-mix = voice + music
+sfx *= (0.05 / max(np.sqrt((sfx[np.abs(sfx).sum(axis=1) > 1e-4] ** 2).mean()) if np.abs(sfx).max() > 0 else 1, 1e-9)) if np.abs(sfx).max() > 0 else 1
+mix = voice + music + sfx
 peak = max(np.abs(mix).max(), 1e-9); g = 0.89 / peak
 os.makedirs(os.path.join(d, "audio"), exist_ok=True)
-for nm, x in (("mix", mix * g), ("music", music * g), ("voice", voice * g)):
+for nm, x in (("mix", mix * g), ("music", music * g), ("voice", voice * g), ("sfx", sfx * g)):
     wavfile.write(os.path.join(d, "audio", nm + ".wav"), SR, x.astype(np.float32))
 print(f"score: {END:.2f}s  voice lines={sum(1 for v in F.get('voice', []) if v.get('file') or v['id'] in V)}  music={'on' if MUS else 'off'}")

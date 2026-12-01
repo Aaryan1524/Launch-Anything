@@ -1,31 +1,35 @@
-# Status: launch-film
+# Status: launch-film v2.1.0, 2026-11-29
 
-- **Job:** new skill
-- **Where the skill lives:** user-level skill folder (~/.claude/skills/launch-film), usable in any repo
-- **Last updated:** 2026-11-26
-- **Current step:** 9 (loop) — v1.1 from the EOAI review: scene kit, palettes, motif, vision + direction board, watchability checks
-- **Builder is testing:** v1.1 on the EOAI repo (their run is the eval)
-- **Next action:** build v1.2 from .skill-forge/plan-v1.2.md (styles, shaders, kinetic type, transitions, new scenes, grain) — fonts already downloaded
-- **Previous next action:** run the 3 evals in a real repo (billed agent runs — ask first); put the skill in a git repo with CI that runs `lf self-test` and rebuilds examples/tiny
+**v2.1 (show, don't tell):** real-footage shots page-pins / before-after / terminal, `lf term`, capture marks, taste 5. `examples/v2-real`: `make` → all gates pass (taste 5: 84% real), −16 LUFS; determinism 716/716 identical (37 s vs 132 s); self-test 24 taste cases; v1 examples ok; lint 0/0, description 1,018 chars.
 
-## Gates
+## v2.0.0 (earlier)
 
-| Step | Gate | Passed? | Proof |
-|---|---|---|---|
-| 0 Intake | Brief confirmed or assumptions listed | yes (assumed parts listed in brief.md) | builder's request + in-session taste |
-| 1 Great | checkable statements | yes | SKILL.md "What makes the output good", checks.md |
-| 2 Failures | ≥ 10 with examples | yes (21) | failures.md |
-| 3 Decisions | none left to chance; ≤ 3 asked up front | yes (platform/goal, story, scope; look/voice/music confirmed) | decisions.md, SKILL.md table |
-| 4 Idea and workflow | newcomer can follow | yes | SKILL.md workflow 1–7 |
-| 5 Engine and examples | two examples build from one command; deterministic | yes | `lf make examples/tiny` → all checks pass; `lf preview examples/visualize-launch` → ok; resolve hashes identical |
-| 6 Checks | fail on broken, pass on examples | yes (v1.1: self-test covers 8 fault types; new checks flag the EOAI cut's 2 text-only beats, 59 s vs 45 s, and 2 empty terminals) | `lf self-test` ok; visibility audit caught a real hidden-overlay bug (#21) and an empty title line |
-| 7 Evals | skill wins on evals | NOT RUN | evals/ has 3 cases |
-| 8 Product surface | stranger gets a result in 5 min | partly | README, LICENSE, CHANGELOG, setup.sh, lint --product passed (1 warn: no CI) |
+**Job:** upgrade v1.1 → v2.0. **Step reached:** 9 (loop). Merged to main as v2.0.0.
 
-## Assumed
-- Kokoro af_heart default; cloud TTS only with consent.
-- Editorial look is the default (builder's final choice in the VISUALIZE film).
+## Gates passed (command → result)
+- Determinism: `node det.mjs v2-proof` → 398/398 frames byte-identical at 23 s vs 76 s wall time (GSAP, CSS animation, WebGL shader, Three.js + live seeked video, Shiki morph, Rough.js).
+- `lf self-test` → v1 gates ok; taste self-test ok (20 cases: every taste gate fails its broken input and passes a clean one).
+- Anti-Sameness Proof: one repo (UnslopAI), two films:
+  - `examples/v2-riso`: riso-print · Fraunces + Instrument Sans · riso-warm; 16:9 + 4:5; 17.1 s.
+  - `examples/v2-glass`: glass-studio · Geist + Geist Mono · signal-black; 16:9 + 9:16; 17.6 s.
+  - Both `lf make` → `check all`: all 24 v1.1 gates + 4 taste gates + shot lint + finish fidelity pass; −16 LUFS, peak −2 dBFS. Glass was judged against riso via the scratch history.
+  - Frames inspected from the finished masters (`proof/anti-sameness.jpg`).
+- v1 regression: tiny / visualize-launch / kit-demo `check spec` ok; tiny `preview` renders on the legacy path, and `check preview` ok.
+- `lint-skill` → 0 fail, 0 warn.
+- `lf board` on v2 directions (riso + glass as A/B) → real frames side by side, labelled by medium. This found and fixed a crash: word cues with voice off. An empty `directions/` now errors instead of rendering a blank board.
+- Glass screen material: emissive display with a soft clearcoat. The key-light hotspot that washed out the captured headline is gone in both aspects; glass re-made, and `check all` passes.
+- SFX: stems peak at −6.8 dB (riso) and −10.8 dB (glass), summed into the mix at `py/score.py:209`.
 
-## Untested
-- Smoke-tested: vertical preset + a real page over http:// (CSP bypass, auto-fit text, real Tune click) — preview + checks pass. Not yet a full make in vertical.
-- Flagship final (2×) on the generic engine — preview verified; the original film was made with the bespoke pipeline.
+## Assumed / untested
+- **Evals not run** (billed); v2 vs v1 has not been compared blind.
+- **Not run end to end:**
+  - ACE-Step and Chatterbox adapters (not installed, per approval);
+  - `human` voice mode (needs a real recording);
+  - VHS capture;
+  - the board as a full 3-direction audition on a fresh repo (only A/B smoke-tested).
+- **Blender:** the hook rendered a 1.2 s test clip, not inside a full film.
+- **Film length:** both proof films are about 17 s (the brief said 15 s). The x-format length warning is expected for feature-drop length.
+
+## Next
+- Run a real repo through the full v2 flow, including the 3-medium audition.
+- Blind comparison against v1.

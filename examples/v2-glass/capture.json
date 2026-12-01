@@ -1,0 +1,3 @@
+{ "name": "clean-ui", "url": "file:///Users/aaryan/Documents/Projects/UnslopAI/fixtures/sample-clean-reference.html", "width": 1440, "height": 900, "seed": 7,
+  "steps": [ { "wait": 500 }, { "move": "text=Explore Specifications", "dur": 900 }, { "wait": 300 }, { "click": "text=Explore Specifications", "dur": 300, "after": 400 },
+             { "scroll": 380, "dur": 1200 }, { "wait": 250 }, { "move": "text=Contrast Fidelity", "dur": 800 }, { "wait": 300 }, { "click": "text=Contrast Fidelity", "dur": 300, "after": 600 } ], "tail": 500 }

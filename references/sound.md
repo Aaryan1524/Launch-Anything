@@ -1,5 +1,26 @@
 # Voice, score and mix
 
+## v2 at a glance
+- **Voice modes** (`film.voice.engine`):
+  - `kokoro` (default, local);
+  - `human`: one recording of the whole script at `voice/human.wav|m4a|mp3`. Whisper finds each line and cuts it to `voice/own/<beat>.wav`, then it's verified like any line;
+  - `command`: any local TTS, e.g. `"cmd": "pocket-tts --text {text} --out {out}"`;
+  - `chatterbox`: expressive local, if installed; `exaggeration` 0–1, optional reference `ref`.
+- **Beat grid** (`audio/beats.json`, from `lf beats`):
+  - with the procedural score, the grid is *solved so beats land on the shot cuts and named cues*:
+    - first one steady tempo (±8% of `director.sound.bpm`);
+    - if any cut still misses by more than 30 ms (usual with voice-driven cuts), a **tempo map**: every cut becomes a bar line, and each section takes the whole number of beats closest to one shared tempo, searched within ±15% of the director's bpm and weighted toward it. Cut residuals are then 0 ms. In practice sections bend about ±7% around that tempo; the riso proof film landed at 72 bpm against a requested 84, with sections between 66 and 77. `lf beats` prints the result. The arpeggio, downbeat pulse and `state.beatPulse` all follow the map;
+  - with external music (`director.sound.engine: "file"` or `"ace-step"`), librosa measures the grid, and `film.snap: true` moves cuts later onto beats (≤ 120 ms, never clipping speech);
+  - after the score renders, `lf energy` replaces the planned energy with measured RMS.
+  
+  Shots read `state.beatPulse`, `state.isDownbeat` and `state.audioEnergy`.
+- **SFX / foley stem:**
+  - cue it on beats: `"sfx": [{ "at": "word:ship", "kind": "snap", "gain": 1 }]`;
+  - kinds: `click`, `tick`, `key`, `snap` (shutter), `sub` (low hit), `whoosh` (a soft breath of air, never a cartoon swoosh), `pop`, `chime`;
+  - SFX duck 3 dB under the voice; music ducks 6 dB.
+- **Downbeat pulse:** a soft sub kick on downbeats in `main` sections (`director.sound.pulse: false` to remove it).
+
+
 ## Voice
 
 - Default: Kokoro `af_heart` at speed 0.95. It's local and offline after a one-time model download, and it is the highest-rated Kokoro voice. Others worth offering: `af_bella`, `am_michael`, `bf_emma`, `bm_george`. Set `"voice": { "voice": "...", "speed": 0.9–1.0 }`.

@@ -44,3 +44,14 @@ Other options: a dev-only `window.__app = app` the repo already has, a state sto
 ## Vertical and square
 
 Use the `vertical` or `square` preset and give the shot a page that is responsive at that viewport. If the product isn't responsive, film it on the stage as a centred `image` or a desktop page scaled with `tween` `s`. Keep captions above the bottom 20% (`captionOpts.y`).
+
+## v2: marks, stills and real terminal output
+
+- **Marks.** `lf capture` with `"marks": [{ "id", "sel", "label", "source" }]` tracks each element's on-screen rect into `assets/<name>.marks.json`.
+  - `sel` is CSS, or `text=<exact words>`, which measures the words themselves.
+  - `source` must exist on disk.
+  - A selector that matches nothing fails the capture.
+  - `"still": true` takes one 2× screenshot instead of a video.
+- **Terminal.** `lf term <dir> spec.json` with `{ "name", "cmd", "cwd", "env", "timeout", "show" }` runs the command for real, in `cwd`, and records every output chunk with its time and the exit code into `assets/<name>.term.json`.
+  - `show` may only tidy what's displayed, e.g. hide a long temp path; it must still be the command that ran.
+  - A failing command is recorded as failing.

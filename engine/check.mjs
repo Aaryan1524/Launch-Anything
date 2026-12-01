@@ -111,9 +111,9 @@ export function checkTiming(res) {
   return { fails, warns };
 }
 
-export function checkRender(dir, mode) {
+export function checkRender(dir, mode, reportFile = null) {
   const fails = [], warns = [];
-  const p = join(dir, "renders", `${mode}-report.json`);
+  const p = reportFile || join(dir, "renders", `${mode}-report.json`);
   if (!existsSync(p)) { fails.push({ what: `no ${mode} render report`, fix: `run \`lf ${mode} <dir>\`` }); return { fails, warns }; }
   const r = JSON.parse(readFileSync(p, "utf8"));
   for (const e of r.errors) fails.push({ what: `page error: ${e}`, fix: "fix the shot's setup/preload/action, or the app itself" });

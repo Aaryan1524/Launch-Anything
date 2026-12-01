@@ -1,0 +1,13 @@
+{
+  "medium": "riso-print",
+  "thesis": "Taste you can check: Unslop turns 'looks AI-made' into failures you can count.",
+  "type": { "display": { "family": "Fraunces", "weight": 300, "track": "-0.025em" }, "text": { "family": "Instrument Sans" }, "mono": { "family": "IBM Plex Mono" } },
+  "color": { "family": "riso-warm", "bg": "#f2ebdd", "ink": "#1b1a17", "ink2": "#5d574c", "accent": "#e9472b", "data": ["#e9472b", "#2f5bd3", "#e4dac6"] },
+  "grid": { "columns": 12, "margin": 0.08, "negativeSpace": "high" },
+  "motion": { "eases": { "enter": "expo.out", "move": "power3.inOut" }, "tempo": "calm", "maxSimultaneous": 2 },
+  "camera": { "grammar": ["locked"], "maxPush": 0.03 },
+  "texture": { "background": "paper-halftone", "lighting": "flat print" },
+  "optics": { "grain": 0.06, "halation": 0, "vignette": 0.1, "grade": { "contrast": 1.02 } },
+  "sound": { "engine": "procedural", "bpm": 84, "key": "F", "mood": "calm", "pulse": false },
+  "never": ["glow or gradients", "more than two type sizes on screen", "anything rotating", "a word on screen before it is spoken"]
+}

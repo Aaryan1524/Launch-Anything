@@ -1,0 +1,26 @@
+{
+ "repo": "UnslopAI v1.4.0",
+ "counts": {
+  "scripts": 7,
+  "references": 19,
+  "suites": 11,
+  "presets": 4
+ },
+ "install": "npx skills add Aaryan1524/UnslopAI",
+ "phases": [
+  "Recon",
+  "Contract",
+  "Build",
+  "QA"
+ ],
+ "sources": {
+  "counts": "skills/unslop/scripts, skills/unslop/references, npm test suites (UnslopAI/launch/unslop-launch/gather.mjs)",
+  "install": "UnslopAI/README.md:26",
+  "phases": "UnslopAI/README.md (Recon, Contract, Build, QA)",
+  "audit": "UnslopAI audit_ui on fixtures/sample-slop vs sample-clean-reference (UnslopAI/launch/unslop-launch/data.json)"
+ },
+ "audit": {
+  "slop_critical": 9,
+  "clean_critical": 0
+ }
+}

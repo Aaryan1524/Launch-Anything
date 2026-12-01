@@ -1,0 +1,1 @@
+{ "name": "audit", "cmd": "node skills/unslop/scripts/audit_ui.mjs \"file://$PWD/fixtures/sample-slop-page.html\" /tmp/unslop-audit", "cwd": "/Users/aaryan/Documents/Projects/UnslopAI", "timeout": 60 }

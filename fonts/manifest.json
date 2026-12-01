@@ -1,0 +1,15 @@
+{
+  "dir": "../engine/assets/fonts",
+  "note": "All OFL. Times New Roman is used from the system when present (editorial-print only).",
+  "families": {
+    "Playfair Display SC": { "file": "playfair-display-sc-400.woff2", "role": "display", "class": "serif-caps" },
+    "Instrument Serif": { "file": "instrument-serif.woff2", "italic": "instrument-serif-italic.woff2", "role": "display", "class": "serif" },
+    "Fraunces": { "file": "fraunces-var.woff2", "italic": "fraunces-italic-var.woff2", "role": "display", "class": "soft-serif", "axes": { "wght": [100, 900], "opsz": [9, 144] } },
+    "Geist": { "file": "geist-var.woff2", "role": "text", "class": "grotesk", "axes": { "wght": [100, 900] } },
+    "Instrument Sans": { "file": "instrument-sans-var.woff2", "role": "text", "class": "grotesk", "axes": { "wght": [400, 700] } },
+    "Space Grotesk": { "file": "space-grotesk-var.woff2", "role": "display", "class": "techno-grotesk", "axes": { "wght": [300, 700] } },
+    "Manrope": { "file": "manrope-latin.woff2", "role": "text", "class": "geometric", "axes": { "wght": [200, 800] } },
+    "Geist Mono": { "file": "geist-mono-var.woff2", "role": "mono", "class": "mono", "axes": { "wght": [100, 900] } },
+    "IBM Plex Mono": { "file": "ibm-plex-mono-latin-500.woff2", "role": "mono", "class": "mono" }
+  }
+}

@@ -1,0 +1,16 @@
+{
+ "name": "audit",
+ "cmd": "node skills/unslop/scripts/audit_ui.mjs \"file://$PWD/fixtures/sample-slop-page.html\" /tmp/unslop-audit",
+ "ranCmd": "node skills/unslop/scripts/audit_ui.mjs \"file://$PWD/fixtures/sample-slop-page.html\" /tmp/unslop-audit",
+ "cwd": "/Users/aaryan/Documents/Projects/UnslopAI",
+ "exitCode": 1,
+ "recordedAt": "2026-11-29T05:10:34.991Z",
+ "duration": 5.593,
+ "chunks": [
+  {
+   "t": 5.587,
+   "stream": "out",
+   "data": "{\n  \"passed\": false,\n  \"criticalErrorCount\": 9,\n  \"warningCount\": 7,\n  \"criticalErrors\": [\n    \"1 console error(s)\",\n    \"1 failed network request(s)\",\n    \"1 broken image(s)\",\n    \"Mobile (390px) horizontal overflow (178px)\",\n    \"Mobile narrow (320px) horizontal overflow (248px)\",\n    \"4 WCAG AA contrast failure(s)\",\n    \"1 unnamed interactive control(s)\",\n    \"2 tabbed control(s) missing visible focus indicator\",\n    \"Placeholder/slop copy detected: lorem ipsum, dolor sit amet, acme corp, 99.99% uptime\"\n  ],\n  \"warnings\": [\n    \"body declares \\\"Inter\\\" which is not loaded in document.fonts\",\n    \"h1 declares \\\"Inter\\\" which is not loaded in document.fonts\",\n    \"2 mobile tap target(s) below 44x44px\",\n    \"Weak type hierarchy (h1/body = 1.25, target >= 1.5)\",\n    \"Detected 1 generic purple/indigo gradient element(s)\",\n    \"Heavy shadow saturation (100% of cards)\",\n    \"Studio craft: generic AI font(s) detected (Inter); pass --allow-generic-fonts to suppress when intentional\"\n  ]\n}\n"
+  }
+ ]
+}

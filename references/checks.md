@@ -1,5 +1,7 @@
 # Checks and the look step
 
+v2 films run all 24 v1.1 gates **plus 5 taste gates, a shot lint and a finish colour-fidelity check** (`lf check <dir> taste`, included in `all`).
+
 Every check exits 1 on a FAIL, and every finding prints its fix. Run them to zero; never hand over with a FAIL.
 
 | Check | Command | Proves | Typical fix |
@@ -12,7 +14,17 @@ Every check exits 1 on a FAIL, and every finding prints its fix. Run them to zer
 | deliverable | (in `all`) | 1× and 2× files exist, and their durations match the timeline ±0.15 s | re-render after voice changes |
 | audio | (in `all`) | −16 ± 1 LUFS and peak ≤ −1 dBFS on the 1× file | `lf master` |
 
-`lf self-test` proves the spec checks fail on a deliberately broken film (slop, length, excluded topic, unproven claim, text-only run, typed-in data, raw colour, empty terminal) and pass a clean one.
+| taste · shot lint | `lf check <dir> taste` | shot modules are pure functions of time: no `Math.random`, wall-clock APIs or network; colours only from `director.color`; warns on `will-change`/`force3D` | `ctx.rng`, `state.t`, CSS vars |
+| taste 1 · pacing | (in taste) | no span > 3.5 s with near-zero visual change (6 samples/s, mean abs diff < 0.35/255); consecutive shots differ in silhouette (dHash distance > 5) | give holds a reason (push, reveal, the product moving) or cut shorter; change scale/axis between shots |
+| taste 2 · originality | (in taste) | `director.medium`, font pair, palette family and opening hook differ from the last 3 films in `history.json`; ≤ 3 of 6 contact-sheet frames resemble any of them | a different medium; `film.series: true` (or `LF_SERIES=1`) for a deliberate series |
+| taste 3 · a/v sync | (in taste) | every shot cut and named cue is scheduled within ±60 ms of a beat (`audio/beats.json`) or a Whisper word start | `lf beats` (the score refits its tempo and phase to the cuts); anchor cues to `word:<w>` |
+| taste 4 · safe zone & legibility | (in taste) | in every aspect: text inside the frame and the platform safe zone; WCAG AA contrast (≥ 4.5:1, or ≥ 3:1 at 24 px+) measured from preview pixels at each text block's best moment, ignoring 0.6 s shot transitions; geometry is judged on glyph ink bounds where the block comes to rest, so entrances from off-frame are allowed | use `state.viewport.safeZone`; fix the ink or the ground |
+| taste 5 · show, don't tell | (in taste) | when `film.filmable` says the product has a UI, at least 40% of the runtime is real footage (`clip`, `@builtin` page-pins · before-after · terminal · video-shot, or a shot marked `"real": true`); 30% when there's a terminal or artifacts only; ×0.6 for deep-explainer and build-in-public. Pin labels cite files that exist; terminal shots have a real recording; before/after sources exist. Nothing declared → a warning | film the product: page-pins on real findings, before-after, `lf term` |
+| finish · colour fidelity | (in `all`) | the optically finished master keeps the picture's hue: mean chroma shift ≤ 8 levels (more allowed for `grade.warmth`; a LUT only warns) at 5 moments, per aspect | check `director.optics`; halation must blend in RGB |
+
+**Not covered by taste 4:** text *inside* footage or WebGL textures (a captured UI on a 3D screen, a terminal recording). The gate only sees DOM text. Check those by eye at phone size in step 9; that is how a specular hotspot washing out a captured headline was caught.
+
+`lf self-test` also runs `engine/taste-selftest.mjs`: 16 synthetic cases where each taste gate must fail its broken input and pass a clean one. `lf self-test` proves the spec checks fail on a deliberately broken film (slop, length, excluded topic, unproven claim, text-only run, typed-in data, raw colour, empty terminal) and pass a clean one.
 
 ## The look step (required; a green check run is not enough)
 

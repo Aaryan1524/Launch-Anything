@@ -1,0 +1,8 @@
+{ "id": "unslop-glass", "version": 2, "format": "x", "director": "director.json", "playbook": "feature-drop", "aspects": ["16:9", "9:16"],
+  "brand": { "wordmark": "Unslop" },
+  "shots": [
+    { "id": "nine", "module": "shots/01_nine.mjs", "shutterSamples": 6, "beats": [ { "id": "g1", "music": "build", "say": "Nine critical failures, on a single page.", "cues": { "slam": "word:nine" }, "sfx": [ { "at": "word:nine", "kind": "sub", "gain": 1 } ] } ] },
+    { "id": "browser", "module": "shots/02_browser.mjs", "beats": [ { "id": "g2", "music": "main", "say": "Unslop drives the real page, in a browser.", "sfx": [ { "at": "word:real", "kind": "click", "gain": 0.7 } ] } ] },
+    { "id": "inventory", "module": "shots/03_inventory.mjs", "beats": [ { "id": "g3", "music": "main", "say": "Seven scripts. Nineteen references. Eleven test suites.", "sfx": [ { "at": "word:seven", "kind": "key" }, { "at": "word:nineteen", "kind": "key" }, { "at": "word:eleven", "kind": "key" } ] } ] },
+    { "id": "end", "module": "shots/04_end.mjs", "beats": [ { "id": "g4", "music": "outro", "say": "Unslop. Add it in one line.", "pad": 0.9 } ] }
+  ] }

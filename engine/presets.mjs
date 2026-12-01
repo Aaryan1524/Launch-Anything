@@ -14,3 +14,12 @@ export function preset(name) {
   if (!p) throw new Error(`unknown format preset "${name}". Use one of: ${Object.keys(PRESETS).join(", ")}`);
   return { name, ...p };
 }
+
+// v2 multi-aspect: one film.json → several platform cuts. safe = platform HUD insets (px) every shot must keep text out of.
+export const ASPECTS = {
+  "16:9": { w: 1920, h: 1080, safe: { top: 54, right: 96, bottom: 70, left: 96 } },
+  "4:5":  { w: 1080, h: 1350, safe: { top: 70, right: 64, bottom: 150, left: 64 } },
+  "1:1":  { w: 1080, h: 1080, safe: { top: 64, right: 64, bottom: 96, left: 64 } },
+  "9:16": { w: 1080, h: 1920, safe: { top: 230, right: 90, bottom: 420, left: 64 } },
+};
+export const aspectOf = (p) => { const r = p.w / p.h; return r > 1.6 ? "16:9" : r > 0.95 ? "1:1" : r > 0.7 ? "4:5" : "9:16"; };
