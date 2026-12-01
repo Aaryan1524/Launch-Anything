@@ -1,0 +1,19 @@
+{
+  "id": "launch-film-tiny",
+  "format": "x",
+  "look": { "preset": "editorial", "theme": "light", "grid": true, "sheet": { "tr": "FIG. 00 — LAUNCH FILM", "br": "STAGE  ·  NO PRODUCT UI" } },
+  "brand": { "wordmark": "Launch Film", "command": "/launch-film", "url": "~/.claude/skills/launch-film", "repo": "your-repo" },
+  "voice": { "voice": "af_heart", "speed": 0.95 },
+  "music": { "mood": "calm", "key": "D" },
+  "shots": [
+    { "id": "open", "source": "stage", "sheet": true, "beats": [
+      { "id": "mark", "min": 2.4, "elements": [ { "type": "wordmark", "toCorner": 1.5, "until": "shot.end-0.6" } ] },
+      { "id": "hook", "say": "Great software deserves a great first minute.", "music": "intro",
+        "elements": [ { "type": "title", "lines": [ { "text": "Great software deserves", "at": "vo.start" }, { "text": "a great *first minute.*", "at": "word:great#2+0.1" } ] } ] },
+      { "id": "cmd", "say": "Run one command in your repo.", "music": "build",
+        "elements": [ { "type": "terminal", "command": "/launch-film", "until": "end",
+          "rows": [ { "k": "interview", "v": "story, audience, platform", "r": "", "at": "vo.end-0.2", "done": "vo.end+0.4" } ] } ] },
+      { "id": "card", "min": 3.4, "music": "outro", "elements": [ { "type": "endcard" } ] }
+    ] }
+  ]
+}

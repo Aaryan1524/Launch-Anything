@@ -1,0 +1,134 @@
+{
+  "id": "my-launch",
+  "format": "x",
+  "motif": "<the one recurring visual idea, e.g. 'every run is a tile'>",
+  "look": {
+    "preset": "editorial",
+    "palette": "paper",
+    "grid": true,
+    "sheet": {
+      "tr": "FIG. 01 — PRODUCT",
+      "br": "PRODUCT  ·  v1.0"
+    }
+  },
+  "brand": {
+    "wordmark": "Product",
+    "command": "/product do the thing",
+    "url": "github.com/you/product",
+    "repo": "product"
+  },
+  "voice": {
+    "engine": "kokoro",
+    "voice": "af_heart",
+    "speed": 0.95
+  },
+  "music": {
+    "mood": "calm",
+    "key": "D"
+  },
+  "shots": [
+    {
+      "id": "open",
+      "source": "stage",
+      "sheet": true,
+      "beats": [
+        {
+          "id": "mark",
+          "min": 2.2,
+          "elements": [
+            {
+              "type": "wordmark",
+              "toCorner": 1.6
+            }
+          ]
+        },
+        {
+          "id": "hook",
+          "say": "The problem, in one honest sentence.",
+          "title": [
+            "The problem, in one *line.*"
+          ],
+          "music": "intro"
+        },
+        {
+          "id": "turn",
+          "say": "What changes with this product.",
+          "caption": "What *changes.*"
+        }
+      ]
+    },
+    {
+      "id": "command",
+      "source": "stage",
+      "sheet": true,
+      "beats": [
+        {
+          "id": "type",
+          "say": "It takes one command.",
+          "music": "build",
+          "elements": [
+            {
+              "type": "terminal",
+              "command": "/product do the thing",
+              "until": "end+0.2",
+              "rows": [
+                {
+                  "k": "step",
+                  "v": "first real step",
+                  "r": "",
+                  "at": "vo.end",
+                  "done": "vo.end+0.6"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "product",
+      "source": "http://localhost:3000",
+      "wait": "body",
+      "beats": [
+        {
+          "id": "show",
+          "say": "Here it is, doing the real thing.",
+          "caption": "The real *thing.*",
+          "music": "main",
+          "actions": [
+            {
+              "do": "click",
+              "target": "text=Start",
+              "at": "word:real"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "source": "stage",
+      "sheet": true,
+      "beats": [
+        {
+          "id": "line",
+          "say": "The line people remember.",
+          "title": [
+            "The line people *remember.*"
+          ],
+          "music": "quiet"
+        },
+        {
+          "id": "card",
+          "min": 3.2,
+          "elements": [
+            {
+              "type": "endcard"
+            }
+          ],
+          "music": "outro"
+        }
+      ]
+    }
+  ]
+}

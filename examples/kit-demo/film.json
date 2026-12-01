@@ -1,0 +1,315 @@
+{
+  "id": "kit-demo",
+  "format": "x",
+  "motif": "a film is assembled piece by piece, then checked",
+  "look": {
+    "preset": "editorial",
+    "palette": "paper",
+    "grid": true,
+    "sheet": {
+      "tr": "FIG. 05 — SCENE KIT",
+      "br": "LAUNCH FILM  ·  v1.1"
+    }
+  },
+  "brand": {
+    "wordmark": "Launch Film",
+    "command": "/launch-film",
+    "url": "~/.claude/skills/launch-film",
+    "repo": "your-repo"
+  },
+  "voice": {
+    "voice": "af_heart",
+    "speed": 0.95
+  },
+  "music": {
+    "mood": "calm",
+    "key": "D"
+  },
+  "shots": [
+    {
+      "id": "film",
+      "source": "stage",
+      "sheet": true,
+      "beats": [
+        {
+          "id": "mark",
+          "min": 2.3,
+          "elements": [
+            {
+              "type": "wordmark",
+              "toCorner": 1.4,
+              "until": "shot.end-0.6"
+            }
+          ]
+        },
+        {
+          "id": "hook",
+          "say": "Your repo has a story. Most launch videos never find it.",
+          "music": "intro",
+          "elements": [
+            {
+              "type": "stream",
+              "at": "vo.start-0.2",
+              "brakeAt": 2.2,
+              "until": "end"
+            },
+            {
+              "type": "title",
+              "y": 520,
+              "lines": [
+                {
+                  "text": "Your repo has a story.",
+                  "at": "vo.start-0.05"
+                },
+                {
+                  "text": "Most videos never find it.",
+                  "at": "word:most-0.1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pipeline",
+          "say": "It reads the repo, interviews you, and storyboards real frames before a single pixel is final.",
+          "caption": "Story first. Pixels second.",
+          "music": "build",
+          "camera": {
+            "push": 0.02
+          },
+          "elements": [
+            {
+              "type": "flow",
+              "at": 0,
+              "wall": {
+                "x": 0.72,
+                "label": "NOTHING SHIPS UNCHECKED",
+                "at": "word:final-0.2"
+              },
+              "outside": [
+                {
+                  "label": "Your feed",
+                  "sub": "x · linkedin · youtube",
+                  "at": "word:final+0.2"
+                }
+              ],
+              "nodes": [
+                {
+                  "id": "repo",
+                  "label": "Repo",
+                  "at": "word:repo-0.1"
+                },
+                {
+                  "id": "interview",
+                  "label": "Interview",
+                  "at": "word:interviews-0.1"
+                },
+                {
+                  "id": "direction",
+                  "label": "Direction",
+                  "sub": "real frames",
+                  "at": "word:interviews+0.4"
+                },
+                {
+                  "id": "story",
+                  "label": "Storyboard",
+                  "at": "word:storyboards-0.1"
+                },
+                {
+                  "id": "final",
+                  "label": "Final",
+                  "sub": "2×",
+                  "at": "word:final-0.1"
+                },
+                {
+                  "id": "checks",
+                  "label": "Checks",
+                  "at": "word:final+0.25"
+                },
+                {
+                  "id": "revise",
+                  "label": "Revise",
+                  "at": "word:final+0.45"
+                }
+              ],
+              "tokens": [
+                {
+                  "path": [
+                    "repo",
+                    "interview",
+                    "direction",
+                    "story",
+                    "final",
+                    "checks"
+                  ],
+                  "at": "word:repo",
+                  "arrive": "word:final+0.5",
+                  "hold": 1.0
+                }
+              ],
+              "stamps": [
+                {
+                  "node": "story",
+                  "text": "APPROVED",
+                  "at": "word:storyboards+0.5"
+                }
+              ]
+            }
+          ],
+          "pad": 1.3
+        },
+        {
+          "id": "locked",
+          "say": "Change the story as often as you like. The craft stays locked.",
+          "caption": "The craft stays locked.",
+          "camera": {
+            "push": 0.015
+          },
+          "elements": [
+            {
+              "type": "diff",
+              "title": "film.json · revision 3",
+              "status": "editing",
+              "typeAt": "word:change",
+              "typeDur": 2.4,
+              "slots": [
+                {
+                  "name": "Story",
+                  "active": true,
+                  "lines": [
+                    "hook: \"Does GUARD make an agent better?\""
+                  ],
+                  "add": [
+                    "hook: \"Can an agent improve itself, honestly?\""
+                  ]
+                },
+                {
+                  "name": "Motif",
+                  "lines": [
+                    "every run is a tile"
+                  ]
+                },
+                {
+                  "name": "Storyboard",
+                  "lines": [
+                    "9 beats · 45 s · x"
+                  ]
+                }
+              ],
+              "locked": [
+                {
+                  "label": "Type system",
+                  "sub": "times · playfair sc · plex"
+                },
+                {
+                  "label": "Palette roles",
+                  "sub": "accent · data · ink"
+                },
+                {
+                  "label": "One easing curve",
+                  "sub": "0.65, 0, 0.25, 1"
+                },
+                {
+                  "label": "Honesty rules",
+                  "sub": "claims need proof"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "failures",
+          "say": "Every mistake we hit became a default, a check, or a rule, so it can't ship twice.",
+          "caption": "Every failure became a fix.",
+          "music": "main",
+          "accent": true,
+          "camera": {
+            "push": 0.02
+          },
+          "elements": [
+            {
+              "type": "tiles",
+              "at": 0,
+              "legend": "EVERY TILE IS ONE FAILURE WE HIT · FILLED = WHAT IT BECAME",
+              "fillAt": "word:mistake",
+              "fillDur": 1.6,
+              "stagger": 0.45,
+              "rows": [
+                {
+                  "label": "Defaults",
+                  "sub": "the engine does it",
+                  "value": {
+                    "$from": "data.json",
+                    "$at": "failures.defaults"
+                  },
+                  "of": {
+                    "$from": "data.json",
+                    "$at": "failures.total"
+                  },
+                  "color": "data3"
+                },
+                {
+                  "label": "Checks",
+                  "sub": "lf check fails",
+                  "value": {
+                    "$from": "data.json",
+                    "$at": "failures.checks"
+                  },
+                  "of": {
+                    "$from": "data.json",
+                    "$at": "failures.total"
+                  },
+                  "color": "data2"
+                },
+                {
+                  "label": "Rules",
+                  "sub": "the agent reads",
+                  "value": {
+                    "$from": "data.json",
+                    "$at": "failures.rules"
+                  },
+                  "of": {
+                    "$from": "data.json",
+                    "$at": "failures.total"
+                  },
+                  "color": "accent"
+                }
+              ]
+            }
+          ],
+          "pad": 1.0
+        },
+        {
+          "id": "loud",
+          "say": "And every film is mastered and measured.",
+          "music": "quiet",
+          "elements": [
+            {
+              "type": "counter",
+              "at": 0,
+              "value": {
+                "$from": "data.json",
+                "$at": "loudness.I"
+              },
+              "from": 0,
+              "suffix": " LUFS",
+              "label": "integrated loudness",
+              "sub": "measured on the final file · peak −2 dBFS",
+              "countDur": 0
+            }
+          ]
+        },
+        {
+          "id": "card",
+          "min": 3.4,
+          "music": "outro",
+          "elements": [
+            {
+              "type": "endcard"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

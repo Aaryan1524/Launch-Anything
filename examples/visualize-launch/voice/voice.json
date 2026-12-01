@@ -1,0 +1,489 @@
+{
+ "lines": {
+  "answers": {
+   "file": "/Users/aaryan/.claude/skills/launch-film/examples/visualize-launch/voice/trim/answers.wav",
+   "dur": 1.979,
+   "text": "AI gave us infinite answers.",
+   "own": false,
+   "words": [
+    [
+     "ai",
+     0.0,
+     0.34
+    ],
+    [
+     "gave",
+     0.34,
+     0.64
+    ],
+    [
+     "us",
+     0.64,
+     0.86
+    ],
+    [
+     "infinite",
+     0.86,
+     1.16
+    ],
+    [
+     "answers",
+     1.16,
+     1.6
+    ]
+   ],
+   "heard": "ai gave us infinite answers",
+   "match": 1.0
+  },
+  "not": {
+   "file": "/Users/aaryan/.claude/skills/launch-film/examples/visualize-launch/voice/trim/not.wav",
+   "dur": 1.247,
+   "text": "Not understanding.",
+   "own": false,
+   "words": [
+    [
+     "not",
+     0.0,
+     0.3
+    ],
+    [
+     "understanding",
+     0.3,
+     0.88
+    ]
+   ],
+   "heard": "not understanding",
+   "match": 1.0
+  },
+  "one": {
+   "file": "/Users/aaryan/.claude/skills/launch-film/examples/visualize-launch/voice/trim/one.wav",
+   "dur": 2.299,
+   "text": "With Visualize, it takes one command.",
+   "own": false,
+   "words": [
+    [
+     "with",
+     0.0,
+     0.18
+    ],
+    [
+     "visualize",
+     0.18,
+     0.52
+    ],
+    [
+     "it",
+     1.08,
+     1.18
+    ],
+    [
+     "takes",
+     1.18,
+     1.38
+    ],
+    [
+     "one",
+     1.38,
+     1.62
+    ],
+    [
+     "command",
+     1.62,
+     2.0
+    ]
+   ],
+   "heard": "with visualize it takes one command",
+   "match": 1.0
+  },
+  "parts": {
+   "file": "/Users/aaryan/.claude/skills/launch-film/examples/visualize-launch/voice/trim/parts.wav",
+   "dur": 6.252,
+   "text": "It builds the engine from nothing. A shaft, a compressor, a burner, a turbine. Then the fan, and the air.",
+   "own": false,
+   "words": [
+    [
+     "it",
+     0.0,
+     0.14
+    ],
+    [
+     "builds",
+     0.14,
+     0.38
+    ],
+    [
+     "the",
+     0.38,
+     0.56
+    ],
+    [
+     "engine",
+     0.56,
+     0.84
+    ],
+    [
+     "from",
+     0.84,
+     1.08
+    ],
+    [
+     "nothing",
+     1.08,
+     1.42
+    ],
+    [
+     "a",
+     2.06,
+     2.18
+    ],
+    [
+     "shaft",
+     2.18,
+     2.48
+    ],
+    [
+     "a",
+     2.68,
+     2.7
+    ],
+    [
+     "compressor",
+     2.7,
+     3.04
+    ],
+    [
+     "a",
+     3.36,
+     3.4
+    ],
+    [
+     "burner",
+     3.4,
+     3.64
+    ],
+    [
+     "a",
+     3.92,
+     3.96
+    ],
+    [
+     "turbine",
+     3.96,
+     4.4
+    ],
+    [
+     "then",
+     4.84,
+     4.98
+    ],
+    [
+     "the",
+     4.98,
+     5.1
+    ],
+    [
+     "fan",
+     5.1,
+     5.4
+    ],
+    [
+     "and",
+     5.4,
+     5.66
+    ],
+    [
+     "the",
+     5.66,
+     5.76
+    ],
+    [
+     "air",
+     5.76,
+     6.0
+    ]
+   ],
+   "heard": "it builds the engine from nothing a shaft a compressor a burner a turbine then the fan and the air",
+   "match": 1.0
+  },
+  "teach": {
+   "file": "/Users/aaryan/.claude/skills/launch-film/examples/visualize-launch/voice/trim/teach.wav",
+   "dur": 3.532,
+   "text": "Then it teaches you. The fan splits the air into two streams.",
+   "own": false,
+   "words": [
+    [
+     "then",
+     0.0,
+     0.12
+    ],
+    [
+     "it",
+     0.12,
+     0.24
+    ],
+    [
+     "teaches",
+     0.24,
+     0.52
+    ],
+    [
+     "you",
+     0.52,
+     0.88
+    ],
+    [
+     "the",
+     1.22,
+     1.34
+    ],
+    [
+     "fan",
+     1.34,
+     1.6
+    ],
+    [
+     "splits",
+     1.6,
+     1.94
+    ],
+    [
+     "the",
+     1.94,
+     2.16
+    ],
+    [
+     "air",
+     2.16,
+     2.34
+    ],
+    [
+     "into",
+     2.34,
+     2.56
+    ],
+    [
+     "two",
+     2.56,
+     2.78
+    ],
+    [
+     "streams",
+     2.78,
+     3.18
+    ]
+   ],
+   "heard": "then it teaches you the fan splits the air into two streams",
+   "match": 1.0
+  },
+  "burn": {
+   "file": "/Users/aaryan/.claude/skills/launch-film/examples/visualize-launch/voice/trim/burn.wav",
+   "dur": 3.482,
+   "text": "Inside the core, air is squeezed thirty times, then burned.",
+   "own": false,
+   "words": [
+    [
+     "inside",
+     0.0,
+     0.32
+    ],
+    [
+     "the",
+     0.32,
+     0.5
+    ],
+    [
+     "core",
+     0.5,
+     0.78
+    ],
+    [
+     "air",
+     1.22,
+     1.3
+    ],
+    [
+     "is",
+     1.3,
+     1.44
+    ],
+    [
+     "squeezed",
+     1.44,
+     1.7
+    ],
+    [
+     "30",
+     1.7,
+     2.1
+    ],
+    [
+     "times",
+     2.1,
+     2.56
+    ],
+    [
+     "then",
+     2.78,
+     2.86
+    ],
+    [
+     "burned",
+     2.86,
+     3.18
+    ]
+   ],
+   "heard": "inside the core air is squeezed 30 times then burned",
+   "match": 1.0
+  },
+  "play": {
+   "file": "/Users/aaryan/.claude/skills/launch-film/examples/visualize-launch/voice/trim/play.wav",
+   "dur": 5.253,
+   "text": "Then it's yours. Drag the bypass ratio down, and it becomes a fighter engine.",
+   "own": false,
+   "words": [
+    [
+     "then",
+     0.0,
+     0.22
+    ],
+    [
+     "it's",
+     0.22,
+     0.54
+    ],
+    [
+     "yours",
+     0.54,
+     0.8
+    ],
+    [
+     "drag",
+     1.42,
+     1.7
+    ],
+    [
+     "the",
+     1.7,
+     1.88
+    ],
+    [
+     "bypass",
+     1.88,
+     2.26
+    ],
+    [
+     "ratio",
+     2.26,
+     2.8
+    ],
+    [
+     "down",
+     2.8,
+     3.18
+    ],
+    [
+     "and",
+     3.18,
+     3.66
+    ],
+    [
+     "it",
+     3.66,
+     3.76
+    ],
+    [
+     "becomes",
+     3.76,
+     4.04
+    ],
+    [
+     "a",
+     4.04,
+     4.26
+    ],
+    [
+     "fighter",
+     4.26,
+     4.56
+    ],
+    [
+     "engine",
+     4.56,
+     4.92
+    ]
+   ],
+   "heard": "then it's yours drag the bypass ratio down and it becomes a fighter engine",
+   "match": 1.0
+  },
+  "read": {
+   "file": "/Users/aaryan/.claude/skills/launch-film/examples/visualize-launch/voice/trim/read.wav",
+   "dur": 3.636,
+   "text": "Some things aren't meant to be read. They're meant to be visualized.",
+   "own": false,
+   "words": [
+    [
+     "some",
+     0.0,
+     0.26
+    ],
+    [
+     "things",
+     0.26,
+     0.58
+    ],
+    [
+     "aren't",
+     0.58,
+     0.9
+    ],
+    [
+     "meant",
+     0.9,
+     1.02
+    ],
+    [
+     "to",
+     1.02,
+     1.18
+    ],
+    [
+     "be",
+     1.18,
+     1.32
+    ],
+    [
+     "read",
+     1.32,
+     1.6
+    ],
+    [
+     "they're",
+     2.08,
+     2.26
+    ],
+    [
+     "meant",
+     2.26,
+     2.4
+    ],
+    [
+     "to",
+     2.4,
+     2.56
+    ],
+    [
+     "be",
+     2.56,
+     2.72
+    ],
+    [
+     "visualized",
+     2.72,
+     3.46
+    ]
+   ],
+   "heard": "some things aren't meant to be read they're meant to be visualized",
+   "match": 1.0
+  }
+ }
+}

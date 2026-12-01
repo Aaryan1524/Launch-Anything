@@ -1,0 +1,89 @@
+{
+ "lines": {
+  "hook": {
+   "file": "/Users/aaryan/.claude/skills/launch-film/examples/tiny/voice/trim/hook.wav",
+   "dur": 2.49,
+   "text": "Great software deserves a great first minute.",
+   "own": false,
+   "words": [
+    [
+     "great",
+     0.0,
+     0.28
+    ],
+    [
+     "software",
+     0.28,
+     0.76
+    ],
+    [
+     "deserves",
+     0.76,
+     1.16
+    ],
+    [
+     "a",
+     1.16,
+     1.42
+    ],
+    [
+     "great",
+     1.42,
+     1.64
+    ],
+    [
+     "first",
+     1.64,
+     1.9
+    ],
+    [
+     "minute",
+     1.9,
+     2.22
+    ]
+   ],
+   "heard": "great software deserves a great first minute",
+   "match": 1.0
+  },
+  "cmd": {
+   "file": "/Users/aaryan/.claude/skills/launch-film/examples/tiny/voice/trim/cmd.wav",
+   "dur": 1.739,
+   "text": "Run one command in your repo.",
+   "own": false,
+   "words": [
+    [
+     "run",
+     0.0,
+     0.22
+    ],
+    [
+     "one",
+     0.22,
+     0.5
+    ],
+    [
+     "command",
+     0.5,
+     0.84
+    ],
+    [
+     "in",
+     0.84,
+     1.08
+    ],
+    [
+     "your",
+     1.08,
+     1.18
+    ],
+    [
+     "repo",
+     1.18,
+     1.4
+    ]
+   ],
+   "heard": "run one command in your repo",
+   "match": 1.0
+  }
+ }
+}

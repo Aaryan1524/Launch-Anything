@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: cli-tool
+expected_outcome: >-
+  A finished, checked launch film made through interview → script + storyboard → approval → make.

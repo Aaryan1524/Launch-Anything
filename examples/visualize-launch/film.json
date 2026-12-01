@@ -1,0 +1,313 @@
+{
+  "id": "visualize-launch",
+  "format": "x",
+  "look": {
+    "preset": "editorial",
+    "theme": "light",
+    "grid": true,
+    "sheet": {
+      "tr": "FIG. 01 — TURBOFAN",
+      "br": "ENGINE A  ·  3D CUTAWAY"
+    }
+  },
+  "brand": {
+    "wordmark": "Visualize",
+    "command": "/visualize explain how a jet engine works",
+    "url": "open source  ·  github.com/Aaryan1524/Visualize",
+    "repo": "projects"
+  },
+  "voice": {
+    "voice": "af_heart",
+    "speed": 0.95
+  },
+  "music": {
+    "mood": "calm",
+    "key": "D"
+  },
+  "shots": [
+    {
+      "id": "open",
+      "source": "stage",
+      "sheet": true,
+      "beats": [
+        {
+          "id": "mark",
+          "min": 2.3,
+          "elements": [
+            {
+              "type": "wordmark",
+              "toCorner": 1.5,
+              "until": "shot.end-0.6"
+            }
+          ]
+        },
+        {
+          "id": "answers",
+          "say": "AI gave us infinite answers.",
+          "music": "intro",
+          "elements": [
+            {
+              "type": "stream",
+              "at": "vo.start-0.2",
+              "brakeAt": 2.3,
+              "until": "end+1.4"
+            },
+            {
+              "type": "title",
+              "until": "end+1.4",
+              "y": 500,
+              "dimAt": "end",
+              "lines": [
+                {
+                  "text": "AI gave us infinite answers.",
+                  "at": "vo.start-0.05"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "not",
+          "say": "Not understanding.",
+          "pad": 0.8,
+          "elements": [
+            {
+              "type": "title",
+              "y": 600,
+              "until": "end-0.15",
+              "lines": [
+                {
+                  "text": "Not understanding.",
+                  "at": "vo.start-0.05"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "one",
+          "say": "With Visualize, it takes one command.",
+          "music": "build",
+          "elements": [
+            {
+              "type": "terminal",
+              "command": "/visualize explain how a jet engine works",
+              "at": 0.1,
+              "until": "end+0.1",
+              "rows": [
+                {
+                  "k": "route",
+                  "v": "Engine A · 3D cutaway",
+                  "r": "0.93",
+                  "at": "vo.end",
+                  "done": "vo.end+0.45"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "source": "/Users/aaryan/Documents/Projects/Visualize/dist/turbofan-studio.html",
+      "preload": "preload.js",
+      "flattenBg": true,
+      "hide": [
+        ".sd-hint",
+        ".sd-subtitle-wrap",
+        ".sd-challenge"
+      ],
+      "boot": 1.5,
+      "setup": "window.__ctrl.setReveal([]); document.querySelector('.sd-top').style.opacity=0; document.querySelector('.sd-dock').style.opacity=0; document.querySelector('.sd-callouts').style.opacity=0;",
+      "beats": [
+        {
+          "id": "parts",
+          "say": "It builds the engine from nothing. A shaft, a compressor, a burner, a turbine. Then the fan, and the air.",
+          "caption": "Built from the ground up.",
+          "actions": [
+            {
+              "do": "eval",
+              "at": "word:shaft-0.12",
+              "js": "window.__ctrl.setReveal(['shaft'])",
+              "tick": "part"
+            },
+            {
+              "do": "eval",
+              "at": "word:compressor-0.12",
+              "js": "window.__ctrl.setReveal(['shaft','compressor'])",
+              "tick": "part"
+            },
+            {
+              "do": "eval",
+              "at": "word:burner-0.12",
+              "js": "window.__ctrl.setReveal(['shaft','compressor','combustor'])",
+              "tick": "part"
+            },
+            {
+              "do": "eval",
+              "at": "word:turbine-0.12",
+              "js": "window.__ctrl.setReveal(['shaft','compressor','combustor','turbine','core_casing'])",
+              "tick": "part"
+            },
+            {
+              "do": "eval",
+              "at": "word:fan-0.12",
+              "js": "window.__ctrl.setReveal(['shaft','compressor','combustor','turbine','core_casing','fan','nacelle'])",
+              "tick": "part"
+            },
+            {
+              "do": "eval",
+              "at": "word:air-0.12",
+              "js": "window.__ctrl.setReveal(['shaft','compressor','combustor','turbine','core_casing','fan','nacelle','core_flow','bypass_flow'])",
+              "tick": "part"
+            }
+          ],
+          "elements": [
+            {
+              "type": "pin",
+              "target": "js:window.__ctrl.getCalloutPos('compressor')",
+              "label": "compressor",
+              "at": "word:compressor+0.2",
+              "until": "word:compressor+2.0",
+              "dx": -70
+            },
+            {
+              "type": "pin",
+              "target": "js:window.__ctrl.getCalloutPos('turbine')",
+              "label": "turbine",
+              "at": "word:turbine+0.2",
+              "until": "word:turbine+2.0"
+            }
+          ]
+        },
+        {
+          "id": "teach",
+          "say": "Then it teaches you. The fan splits the air into two streams.",
+          "caption": "The fan *splits* the air.",
+          "music": "main",
+          "accent": true,
+          "actions": [
+            {
+              "do": "eval",
+              "at": 0,
+              "js": "window.__studio.seekStep(1)"
+            },
+            {
+              "do": "tween",
+              "target": ".sd-top",
+              "at": 0.1,
+              "dur": 0.8,
+              "from": {
+                "opacity": 0
+              },
+              "to": {
+                "opacity": 1
+              }
+            },
+            {
+              "do": "tween",
+              "target": ".sd-dock",
+              "at": 0.1,
+              "dur": 0.8,
+              "from": {
+                "opacity": 0
+              },
+              "to": {
+                "opacity": 1
+              }
+            },
+            {
+              "do": "tween",
+              "target": ".sd-callouts",
+              "at": 0.9,
+              "dur": 0.5,
+              "from": {
+                "opacity": 0
+              },
+              "to": {
+                "opacity": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "burn",
+          "say": "Inside the core, air is squeezed thirty times, then burned.",
+          "caption": "Squeezed 30×, then burned.",
+          "actions": [
+            {
+              "do": "eval",
+              "at": 0,
+              "js": "window.__studio.seekStep(4)"
+            }
+          ]
+        },
+        {
+          "id": "play",
+          "say": "Then it's yours. Drag the bypass ratio down, and it becomes a fighter engine.",
+          "caption": "Then it’s *yours* to play with.",
+          "captionOpts": {
+            "y": 760
+          },
+          "actions": [
+            {
+              "do": "eval",
+              "at": 0,
+              "js": "window.__studio.seekStep(0)"
+            },
+            {
+              "do": "click",
+              "target": "text=Tune",
+              "at": "word:drag-0.3"
+            },
+            {
+              "do": "drag",
+              "target": "input[data-control=bypassRatio]",
+              "to": 1,
+              "at": "word:down",
+              "dur": 1.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "source": "stage",
+      "sheet": true,
+      "beats": [
+        {
+          "id": "read",
+          "say": "Some things aren't meant to be read. They're meant to be visualized.",
+          "music": "quiet",
+          "elements": [
+            {
+              "type": "title",
+              "lines": [
+                {
+                  "text": "Some things aren’t meant to be read.",
+                  "at": "vo.start"
+                },
+                {
+                  "text": "They’re meant to be visualized.",
+                  "at": "word:they're-0.05"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "card",
+          "min": 3.6,
+          "music": "outro",
+          "elements": [
+            {
+              "type": "endcard"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{ "id": "dir-a", "format": "x", "voice": false, "music": false,
+  "direction": { "name": "The assembly line", "pitch": "The pipeline as a machine; one frame travels it and gets stamped.", "motif": "a frame moving through the machine" },
+  "look": { "palette": "paper", "sheet": { "tr": "DIRECTION A", "br": "PAPER" } }, "brand": { "wordmark": "Launch Film" },
+  "shots": [ { "id": "s", "source": "stage", "sheet": true, "beats": [
+    { "id": "a1", "min": 5.5, "caption": "Story first. Pixels second.", "elements": [ { "type": "flow", "at": 0,
+      "nodes": [ { "id": "r", "label": "Repo", "at": 0.2 }, { "id": "i", "label": "Interview", "at": 0.5 }, { "id": "d", "label": "Direction", "at": 0.8 }, { "id": "s", "label": "Storyboard", "at": 1.1 }, { "id": "f", "label": "Final", "at": 1.4 }, { "id": "c", "label": "Checks", "at": 1.7 } ],
+      "tokens": [ { "path": ["r", "i", "d", "s"], "at": 1.8, "dur": 2.2 } ], "stamps": [ { "node": "s", "text": "APPROVED", "at": 4.0 } ] } ] } ] } ] }

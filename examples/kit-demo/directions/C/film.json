@@ -1,0 +1,9 @@
+{ "id": "dir-c", "format": "x", "voice": false, "music": false,
+  "direction": { "name": "The blueprint", "pitch": "Engineering-drawing palette; numbers drawn as measured bars.", "motif": "the film as a measured drawing" },
+  "look": { "palette": "blueprint", "sheet": { "tr": "DIRECTION C", "br": "BLUEPRINT" } }, "brand": { "wordmark": "Launch Film" },
+  "shots": [ { "id": "s", "source": "stage", "sheet": true, "beats": [
+    { "id": "c1", "min": 4.2, "caption": "What each failure became.", "elements": [ { "type": "compare", "at": 0, "unit": "", "decimals": 0, "max": 24,
+      "items": [ { "label": "Defaults", "value": { "$from": "../../data.json", "$at": "failures.defaults" }, "color": "data3" },
+                 { "label": "Checks", "value": { "$from": "../../data.json", "$at": "failures.checks" }, "color": "data2" },
+                 { "label": "Rules", "value": { "$from": "../../data.json", "$at": "failures.rules" }, "color": "accent" } ] } ] },
+    { "id": "c2", "min": 3.2, "elements": [ { "type": "counter", "at": 0, "value": { "$from": "../../data.json", "$at": "loudness.I" }, "suffix": " LUFS", "label": "measured on the final file", "color": "accent" } ] } ] } ] }

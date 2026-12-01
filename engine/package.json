@@ -1,0 +1,12 @@
+{
+  "name": "launch-film-engine",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Frame-exact launch-film renderer: virtual clock capture, editorial overlay, voice, score, master.",
+  "bin": { "lf": "./lf.mjs" },
+  "dependencies": {
+    "kokoro-js": "1.2.1",
+    "puppeteer-core": "25.17.0"
+  }
+}

@@ -1,0 +1,369 @@
+{
+ "lines": {
+  "hook": {
+   "file": "/Users/aaryan/.claude/skills/launch-film/examples/kit-demo/voice/trim/hook.wav",
+   "dur": 3.478,
+   "text": "Your repo has a story. Most launch videos never find it.",
+   "own": false,
+   "words": [
+    [
+     "your",
+     0.0,
+     0.2
+    ],
+    [
+     "repo",
+     0.2,
+     0.52
+    ],
+    [
+     "has",
+     0.52,
+     0.82
+    ],
+    [
+     "a",
+     0.82,
+     0.98
+    ],
+    [
+     "story",
+     0.98,
+     1.3
+    ],
+    [
+     "most",
+     1.76,
+     1.9
+    ],
+    [
+     "launch",
+     1.9,
+     2.14
+    ],
+    [
+     "videos",
+     2.14,
+     2.46
+    ],
+    [
+     "never",
+     2.46,
+     2.78
+    ],
+    [
+     "find",
+     2.78,
+     3.1
+    ],
+    [
+     "it",
+     3.1,
+     3.32
+    ]
+   ],
+   "heard": "your repo has a story most launch videos never find it",
+   "match": 1.0
+  },
+  "pipeline": {
+   "file": "/Users/aaryan/.claude/skills/launch-film/examples/kit-demo/voice/trim/pipeline.wav",
+   "dur": 6.109,
+   "text": "It reads the repo, interviews you, and storyboards real frames before a single pixel is final.",
+   "own": false,
+   "words": [
+    [
+     "it",
+     0.0,
+     0.14
+    ],
+    [
+     "reads",
+     0.14,
+     0.44
+    ],
+    [
+     "the",
+     0.44,
+     0.62
+    ],
+    [
+     "repo",
+     0.62,
+     0.92
+    ],
+    [
+     "interviews",
+     1.38,
+     1.76
+    ],
+    [
+     "you",
+     1.76,
+     2.12
+    ],
+    [
+     "and",
+     2.44,
+     2.62
+    ],
+    [
+     "storyboards",
+     2.62,
+     3.22
+    ],
+    [
+     "real",
+     3.22,
+     3.56
+    ],
+    [
+     "frames",
+     3.56,
+     4.06
+    ],
+    [
+     "before",
+     4.06,
+     4.42
+    ],
+    [
+     "a",
+     4.42,
+     4.6
+    ],
+    [
+     "single",
+     4.6,
+     4.88
+    ],
+    [
+     "pixel",
+     4.88,
+     5.22
+    ],
+    [
+     "is",
+     5.22,
+     5.54
+    ],
+    [
+     "final",
+     5.54,
+     5.84
+    ]
+   ],
+   "heard": "it reads the repo interviews you and storyboards real frames before a single pixel is final",
+   "match": 1.0
+  },
+  "locked": {
+   "file": "/Users/aaryan/.claude/skills/launch-film/examples/kit-demo/voice/trim/locked.wav",
+   "dur": 3.675,
+   "text": "Change the story as often as you like. The craft stays locked.",
+   "own": false,
+   "words": [
+    [
+     "change",
+     0.0,
+     0.32
+    ],
+    [
+     "the",
+     0.32,
+     0.48
+    ],
+    [
+     "story",
+     0.48,
+     0.74
+    ],
+    [
+     "as",
+     0.74,
+     1.0
+    ],
+    [
+     "often",
+     1.0,
+     1.34
+    ],
+    [
+     "as",
+     1.34,
+     1.52
+    ],
+    [
+     "you",
+     1.52,
+     1.64
+    ],
+    [
+     "like",
+     1.64,
+     1.88
+    ],
+    [
+     "the",
+     2.26,
+     2.38
+    ],
+    [
+     "craft",
+     2.38,
+     2.64
+    ],
+    [
+     "stays",
+     2.64,
+     3.0
+    ],
+    [
+     "locked",
+     3.0,
+     3.4
+    ]
+   ],
+   "heard": "change the story as often as you like the craft stays locked",
+   "match": 1.0
+  },
+  "failures": {
+   "file": "/Users/aaryan/.claude/skills/launch-film/examples/kit-demo/voice/trim/failures.wav",
+   "dur": 5.254,
+   "text": "Every mistake we hit became a default, a check, or a rule, so it can't ship twice.",
+   "own": false,
+   "words": [
+    [
+     "every",
+     0.0,
+     0.28
+    ],
+    [
+     "mistake",
+     0.28,
+     0.66
+    ],
+    [
+     "we",
+     0.66,
+     0.82
+    ],
+    [
+     "hit",
+     0.82,
+     1.02
+    ],
+    [
+     "became",
+     1.02,
+     1.3
+    ],
+    [
+     "a",
+     1.3,
+     1.5
+    ],
+    [
+     "default",
+     1.5,
+     1.86
+    ],
+    [
+     "a",
+     2.26,
+     2.34
+    ],
+    [
+     "check",
+     2.34,
+     2.64
+    ],
+    [
+     "or",
+     2.82,
+     2.98
+    ],
+    [
+     "a",
+     2.98,
+     3.1
+    ],
+    [
+     "rule",
+     3.1,
+     3.4
+    ],
+    [
+     "so",
+     3.74,
+     3.96
+    ],
+    [
+     "it",
+     3.96,
+     4.08
+    ],
+    [
+     "can't",
+     4.08,
+     4.38
+    ],
+    [
+     "ship",
+     4.38,
+     4.56
+    ],
+    [
+     "twice",
+     4.56,
+     4.88
+    ]
+   ],
+   "heard": "every mistake we hit became a default a check or a rule so it can't ship twice",
+   "match": 1.0
+  },
+  "loud": {
+   "file": "/Users/aaryan/.claude/skills/launch-film/examples/kit-demo/voice/trim/loud.wav",
+   "dur": 2.233,
+   "text": "And every film is mastered and measured.",
+   "own": false,
+   "words": [
+    [
+     "and",
+     0.0,
+     0.12
+    ],
+    [
+     "every",
+     0.12,
+     0.38
+    ],
+    [
+     "film",
+     0.38,
+     0.64
+    ],
+    [
+     "is",
+     0.64,
+     0.86
+    ],
+    [
+     "mastered",
+     0.86,
+     1.34
+    ],
+    [
+     "and",
+     1.34,
+     1.68
+    ],
+    [
+     "measured",
+     1.68,
+     1.96
+    ]
+   ],
+   "heard": "and every film is mastered and measured",
+   "match": 1.0
+  }
+ }
+}

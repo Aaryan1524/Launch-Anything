@@ -1,0 +1,13 @@
+engine/node_modules/
+engine/.venv/
+examples/*/renders/
+examples/*/audio/
+examples/*/voice/raw/
+examples/*/voice/trim/
+examples/*/voice/jobs.json
+examples/*/film.resolved.json
+.skill-forge/snapshot/
+examples/*/make.log
+examples/*/directions/*/renders/
+examples/*/directions/*/film.resolved.json
+.DS_Store

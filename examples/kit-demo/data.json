@@ -1,0 +1,16 @@
+{
+  "failures": {
+    "total": 24,
+    "defaults": 11,
+    "checks": 9,
+    "rules": 8
+  },
+  "loudness": {
+    "I": -16,
+    "peak": -2
+  },
+  "sources": {
+    "failures": ".skill-forge/failures.md",
+    "loudness": "examples/tiny/renders/master-report.json"
+  }
+}

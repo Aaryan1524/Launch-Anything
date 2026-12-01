@@ -1,0 +1,8 @@
+{ "id": "dir-b", "format": "x", "voice": false, "music": false,
+  "direction": { "name": "Every failure is a tile", "pitch": "Make the fixes countable: each mistake fills a tile in its row.", "motif": "one tile = one failure" },
+  "look": { "palette": "cobalt", "sheet": { "tr": "DIRECTION B", "br": "COBALT" } }, "brand": { "wordmark": "Launch Film" },
+  "shots": [ { "id": "s", "source": "stage", "sheet": true, "beats": [
+    { "id": "b1", "min": 5.0, "caption": "Every failure became a fix.", "elements": [ { "type": "tiles", "at": 0, "fillAt": 0.6, "fillDur": 1.4, "legend": "ONE TILE = ONE FAILURE",
+      "rows": [ { "label": "Defaults", "value": { "$from": "../../data.json", "$at": "failures.defaults" }, "of": { "$from": "../../data.json", "$at": "failures.total" }, "color": "data3" },
+                { "label": "Checks", "value": { "$from": "../../data.json", "$at": "failures.checks" }, "of": { "$from": "../../data.json", "$at": "failures.total" }, "color": "data2" },
+                { "label": "Rules", "value": { "$from": "../../data.json", "$at": "failures.rules" }, "of": { "$from": "../../data.json", "$at": "failures.total" }, "color": "accent" } ] } ] } ] } ] }
